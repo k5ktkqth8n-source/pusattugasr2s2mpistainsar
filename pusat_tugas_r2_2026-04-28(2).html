@@ -1,0 +1,2668 @@
+<html lang="id"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUSAT TUGAS R2 — STAINSAR KEPRI 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0a1628;--navy2:#112240;--navy3:#1a3a5c;
+  --teal:#00d4aa;--teal2:#00b894;
+  --gold:#f0c040;--red:#ff6b6b;--green:#51cf66;--blue:#4dabf7;--purple:#cc5de8;--orange:#ff8c42;
+  --text:#e8f4f8;--text2:#a8c8d8;--text3:#6a9ab0;
+  --card:#112240;--border:rgba(0,212,170,0.15);
+  --font:'Plus Jakarta Sans',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font);background:var(--navy);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ===== LOGIN PAGE ===== */
+#login-page{position:fixed;inset:0;background:var(--navy);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#login-page.hidden{display:none}
+.login-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,212,170,0.08) 0%, transparent 60%);pointer-events:none}
+.login-box{position:relative;background:var(--navy2);border:1px solid var(--border);border-radius:20px;padding:36px 40px;width:460px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.login-logo{text-align:center;margin-bottom:28px}
+.login-logo-icon{width:64px;height:64px;background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--navy);font-family:var(--mono);margin-bottom:12px}
+.login-title{font-size:20px;font-weight:800;color:var(--text)}
+.login-sub{font-size:12px;color:var(--text3);font-family:var(--mono);margin-top:4px}
+.login-tabs{display:flex;background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:4px;margin-bottom:24px;gap:4px}
+.login-tab{flex:1;padding:9px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;text-align:center;color:var(--text3);transition:all .2s;border:none;background:transparent;font-family:var(--font)}
+.login-tab.active{background:rgba(0,212,170,0.15);color:var(--teal)}
+.member-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:320px;overflow-y:auto;padding-right:4px;margin-bottom:16px}
+.member-grid::-webkit-scrollbar{width:4px}
+.member-grid::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.member-btn{padding:10px 12px;background:var(--navy);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all .2s;text-align:left;font-family:var(--font)}
+.member-btn:hover{border-color:var(--teal);background:rgba(0,212,170,0.06)}
+.member-btn.selected{border-color:var(--teal);background:rgba(0,212,170,0.12)}
+.member-btn-name{font-size:13px;font-weight:600;color:var(--text)}
+.member-btn-nim{font-size:10px;color:var(--text3);font-family:var(--mono);margin-top:2px}
+
+/* ===== APP LAYOUT ===== */
+#app{display:none}
+#app.active{display:flex;min-height:100vh}
+.sidebar{position:fixed;left:0;top:0;width:260px;height:100vh;background:var(--navy2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;transition:transform .3s}
+.logo-area{padding:18px 20px 14px;border-bottom:1px solid var(--border)}
+.logo-badge{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--teal),var(--teal2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--navy);font-family:var(--mono)}
+.logo-text{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1.5px;text-transform:uppercase}
+.logo-sub{font-size:9px;color:var(--text3);font-family:var(--mono)}
+.nav-section{padding:10px 12px 4px;font-size:9px;font-weight:700;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 16px;margin:2px 8px;border-radius:8px;cursor:pointer;transition:all .2s;font-size:13px;font-weight:500;color:var(--text2)}
+.nav-item:hover,.nav-item.active{background:rgba(0,212,170,0.12);color:var(--teal)}
+.nav-item.active{border-left:3px solid var(--teal);padding-left:13px}
+.nav-icon{font-size:15px;width:20px;text-align:center}
+.nav-badge{margin-left:auto;background:var(--teal);color:var(--navy);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;font-family:var(--mono)}
+.nav-badge.red{background:var(--red);color:#fff}.nav-badge.gold{background:var(--gold);color:var(--navy)}
+.sidebar-footer{margin-top:auto;padding:14px;border-top:1px solid var(--border)}
+.user-card{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(0,212,170,0.08);border-radius:10px;border:1px solid var(--border)}
+.user-avatar{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;font-family:var(--mono);flex-shrink:0}
+.user-info{flex:1;min-width:0}
+.user-name{font-size:12px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-nim{font-size:10px;color:var(--teal);font-family:var(--mono)}
+.user-role{font-size:10px;color:var(--text3);font-family:var(--mono)}
+.user-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);flex-shrink:0}
+.main{margin-left:260px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{padding:12px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:rgba(10,22,40,0.9);backdrop-filter:blur(12px);position:sticky;top:0;z-index:50}
+.page-title{font-size:18px;font-weight:800;color:var(--text)}
+.page-title span{color:var(--teal)}
+.btn{padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-family:var(--font);font-weight:600;font-size:13px;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--navy)}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(0,212,170,0.08);color:var(--teal)}
+.btn-danger{background:rgba(255,107,107,0.15);color:var(--red);border:1px solid rgba(255,107,107,0.3)}
+.btn-danger:hover{background:rgba(255,107,107,0.25)}
+.btn-success{background:rgba(81,207,102,0.15);color:var(--green);border:1px solid rgba(81,207,102,0.3)}
+.btn-warning{background:rgba(240,192,64,0.15);color:var(--gold);border:1px solid rgba(240,192,64,0.3)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.content{padding:22px 28px;flex:1}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;position:relative;overflow:hidden;transition:transform .2s}
+.stat-card:hover{transform:translateY(-2px)}
+.stat-label{font-size:10px;color:var(--text3);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-family:var(--mono)}
+.stat-value{font-size:28px;font-weight:800;font-family:var(--mono);line-height:1}
+.stat-value.teal{color:var(--teal)}.stat-value.gold{color:var(--gold)}.stat-value.red{color:var(--red)}.stat-value.green{color:var(--green)}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:6px}
+.stat-icon{position:absolute;top:16px;right:16px;font-size:22px;opacity:0.5}
+/* PANELS */
+.main-grid{display:grid;grid-template-columns:1fr 300px;gap:20px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.panel-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.panel-title{font-size:14px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.filter-row{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search-box{flex:1;min-width:180px;background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-family:var(--font);font-size:13px;outline:none}
+.search-box:focus{border-color:var(--teal)}
+.select-box{background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text2);font-family:var(--font);font-size:12px;outline:none;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th{padding:10px 14px;text-align:left;font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;background:rgba(255,255,255,0.02);font-family:var(--mono)}
+td{padding:11px 14px;border-top:1px solid var(--border);font-size:13px;color:var(--text2)}
+tr:hover td{background:rgba(0,212,170,0.03)}
+.task-name{font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.task-desc{font-size:11px;color:var(--text3);margin-top:2px}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;font-family:var(--mono)}
+.badge-teal{background:rgba(0,212,170,0.15);color:var(--teal);border:1px solid rgba(0,212,170,0.25)}
+.badge-red{background:rgba(255,107,107,0.15);color:var(--red);border:1px solid rgba(255,107,107,0.25)}
+.badge-gold{background:rgba(240,192,64,0.15);color:var(--gold);border:1px solid rgba(240,192,64,0.25)}
+.badge-blue{background:rgba(77,171,247,0.15);color:var(--blue);border:1px solid rgba(77,171,247,0.25)}
+.badge-green{background:rgba(81,207,102,0.15);color:var(--green);border:1px solid rgba(81,207,102,0.25)}
+.badge-purple{background:rgba(204,93,232,0.15);color:var(--purple);border:1px solid rgba(204,93,232,0.25)}
+.badge-orange{background:rgba(255,140,66,0.15);color:var(--orange);border:1px solid rgba(255,140,66,0.25)}
+/* DEADLINE */
+.deadline{font-family:var(--mono);font-size:12px}
+.deadline.urgent{color:var(--red)}.deadline.soon{color:var(--gold)}.deadline.ok{color:var(--green)}
+/* ICON BUTTONS */
+.action-btns{display:flex;gap:5px}
+.icon-btn{width:30px;height:30px;border-radius:6px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s}
+.icon-btn-teal{background:rgba(0,212,170,0.12);color:var(--teal)}.icon-btn-teal:hover{background:rgba(0,212,170,0.25)}
+.icon-btn-red{background:rgba(255,107,107,0.12);color:var(--red)}.icon-btn-red:hover{background:rgba(255,107,107,0.25)}
+.icon-btn-blue{background:rgba(77,171,247,0.12);color:var(--blue)}.icon-btn-blue:hover{background:rgba(77,171,247,0.25)}
+.icon-btn-gold{background:rgba(240,192,64,0.12);color:var(--gold)}.icon-btn-gold:hover{background:rgba(240,192,64,0.25)}
+.icon-btn-green{background:rgba(81,207,102,0.12);color:var(--green)}.icon-btn-green:hover{background:rgba(81,207,102,0.25)}
+/* RIGHT PANEL items */
+.deadline-item{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.deadline-item:last-child{border-bottom:none}
+.deadline-day{font-size:20px;font-weight:800;font-family:var(--mono);line-height:1}
+.deadline-month{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;font-family:var(--mono)}
+.deadline-task{font-size:12px;font-weight:600;color:var(--text)}
+.deadline-course{font-size:10px;color:var(--text3);margin-top:1px}
+/* MEMBER CARDS */
+.member-card{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;transition:all .2s}
+.member-card:hover{border-color:rgba(0,212,170,0.3)}
+.member-avatar-big{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;font-family:var(--mono);flex-shrink:0}
+/* MATKUL CARDS */
+.matkul-card{background:var(--navy2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .2s}
+.matkul-card:hover{border-color:rgba(0,212,170,0.35)}
+.matkul-card-header{padding:16px 18px;display:flex;align-items:center;gap:12px}
+.matkul-icon-big{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-family:var(--mono);flex-shrink:0}
+.matkul-card-body{padding:0 18px 16px}
+/* KEUANGAN */
+.keu-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.keu-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+.keu-label{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;font-family:var(--mono)}
+.keu-amount{font-size:22px;font-weight:800;font-family:var(--mono)}
+.keu-amount.in{color:var(--green)}.keu-amount.out{color:var(--red)}.keu-amount.saldo{color:var(--teal)}
+.keu-table-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.keu-tabs{display:flex;gap:4px;padding:12px 16px;border-bottom:1px solid var(--border)}
+.keu-tab{padding:7px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text3);transition:all .2s;border:1px solid transparent}
+.keu-tab.active{background:rgba(0,212,170,0.12);color:var(--teal);border-color:rgba(0,212,170,0.25)}
+.keu-tr{display:grid;grid-template-columns:1fr 1fr 110px 90px 80px;gap:8px;padding:11px 16px;border-bottom:1px solid rgba(0,212,170,0.06);align-items:center;transition:background .15s}
+.keu-tr:hover{background:rgba(0,212,170,0.03)}
+.keu-tr:last-child{border-bottom:none}
+.keu-cell{font-size:12px;color:var(--text2)}
+.keu-cell.desc{font-weight:500;color:var(--text)}
+.keu-cell.amount-in{color:var(--green);font-family:var(--mono);font-weight:700}
+.keu-cell.amount-out{color:var(--red);font-family:var(--mono);font-weight:700}
+.keu-cell.date{font-family:var(--mono);font-size:11px}
+.keu-iuran-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;padding:12px 0}
+.keu-member-row{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:var(--navy);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color .2s}
+.keu-member-row:hover{border-color:var(--teal)}
+.keu-member-row.lunas{border-color:rgba(81,207,102,0.4);background:rgba(81,207,102,0.05)}
+/* ANN */
+.ann-card{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px;border-left:3px solid var(--text3)}
+.ann-card.penting{border-left-color:var(--gold)}.ann-card.urgent{border-left-color:var(--red)}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.modal-overlay.active{display:flex}
+.modal{background:var(--navy2);border:1px solid var(--border);border-radius:16px;padding:26px;width:560px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:16px;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.modal-title span{color:var(--teal)}
+.form-group{margin-bottom:13px}
+.form-label{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;display:block;font-family:var(--mono)}
+.form-input{width:100%;background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:9px 13px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:var(--teal)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-select{width:100%;background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:9px 13px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;cursor:pointer}
+.form-select:focus{border-color:var(--teal)}
+.modal-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy2);border:1px solid var(--teal);border-radius:10px;padding:13px 18px;display:flex;align-items:center;gap:10px;z-index:9000;transform:translateY(80px);opacity:0;transition:all .3s;font-size:13px;font-weight:500}
+.toast.show{transform:translateY(0);opacity:1}
+/* PROGRESS */
+.iuran-progress{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+.iuran-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:3px;transition:width .5s}
+/* MISC */
+.section-page{display:none}.section-page.active{display:block}
+.empty-state{padding:40px;text-align:center;color:var(--text3)}
+.empty-icon{font-size:36px;margin-bottom:12px;opacity:0.5}
+.empty-text{font-size:13px}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+::-webkit-scrollbar-track{background:transparent}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;margin-right:5px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(81,207,102,0.4)}50%{box-shadow:0 0 0 6px rgba(81,207,102,0)}}
+.drive-item{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s}
+.drive-item:hover{background:rgba(0,212,170,0.05)}
+.settings-title{font-size:11px;font-weight:700;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-family:var(--mono)}
+.settings-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--navy);border:1px solid var(--border);border-radius:8px;margin-bottom:6px}
+/* UPLOAD AREA */
+.upload-zone{border:2px dashed var(--border);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:10px}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--teal);background:rgba(0,212,170,0.05)}
+/* CARD VIEW */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:16px}
+.task-card{background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:16px;cursor:pointer;transition:all .2s}
+.task-card:hover{border-color:var(--teal);transform:translateY(-2px)}
+.view-toggle{display:flex;gap:4px;background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:3px}
+.view-btn{width:30px;height:28px;border-radius:6px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;background:transparent;color:var(--text3);transition:all .2s}
+.view-btn.active{background:rgba(0,212,170,0.15);color:var(--teal)}
+/* ANGGOTA UPLOAD */
+.upload-btn{background:rgba(77,171,247,0.12);color:var(--blue);border:1px solid rgba(77,171,247,0.25);padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.upload-btn:hover{background:rgba(77,171,247,0.22)}
+/* SHARE BUTTON */
+.share-bar{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* RESPONSIVE */
+@media(max-width:1100px){.main-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.stats-grid{grid-template-columns:repeat(2,1fr)}.keu-summary{grid-template-columns:1fr 1fr}#menu-btn{display:flex!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="login-page" class="hidden">
+  <div class="login-bg"></div>
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-icon">R2</div>
+      <div class="login-title">PUSAT TUGAS R2</div>
+      <div class="login-sub">STAINSAR KEPRI 2026 · Silakan pilih akun Anda</div>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab" onclick="switchLoginTab('member',this)">👤 Anggota Kelas</button>
+      <button class="login-tab active" onclick="switchLoginTab('admin',this)">🛡️ Admin</button>
+    </div>
+
+    <!-- MEMBER LOGIN -->
+    <div id="member-login-section" style="display: none;">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:10px;font-family:var(--mono)">Klik nama Anda untuk masuk. Anggota hanya bisa melihat dan upload tugas.</div>
+      <div class="member-grid" id="member-login-grid">
+    <button class="member-btn" onclick="selectMemberLogin(1,this)">
+      <div class="member-btn-name">Ahmadi Putera</div>
+      <div class="member-btn-nim">Ahmadi Putera</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(2,this)">
+      <div class="member-btn-name">Aspan Hasibuan</div>
+      <div class="member-btn-nim">25861370053</div>
+    </button>
+  
+    <button class="member-btn selected" onclick="selectMemberLogin(3,this)">
+      <div class="member-btn-name">Basri</div>
+      <div class="member-btn-nim">25861370055</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(4,this)">
+      <div class="member-btn-name">E. Rosiana</div>
+      <div class="member-btn-nim">25861370058</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(5,this)">
+      <div class="member-btn-name">Eko Iskarisma</div>
+      <div class="member-btn-nim">25861370060</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(6,this)">
+      <div class="member-btn-name">Fakhriyansyah</div>
+      <div class="member-btn-nim">25861370061</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(7,this)">
+      <div class="member-btn-name">Faridl Rusandi</div>
+      <div class="member-btn-nim">25861370062</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(8,this)">
+      <div class="member-btn-name">Khairul Azhar Saragih</div>
+      <div class="member-btn-nim">25861370069</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(9,this)">
+      <div class="member-btn-name">Lalu Ismayadi</div>
+      <div class="member-btn-nim">25861370070</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(10,this)">
+      <div class="member-btn-name">Juliana Putri</div>
+      <div class="member-btn-nim">2026010</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(11,this)">
+      <div class="member-btn-name">Kurniawan Aji</div>
+      <div class="member-btn-nim">2026011</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(12,this)">
+      <div class="member-btn-name">Laila Nurul Ain</div>
+      <div class="member-btn-nim">2026012</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(13,this)">
+      <div class="member-btn-name">Muhammad Ridho</div>
+      <div class="member-btn-nim">2026013</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(14,this)">
+      <div class="member-btn-name">Nadia Khairunisa</div>
+      <div class="member-btn-nim">2026014</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(15,this)">
+      <div class="member-btn-name">Omar Farouk</div>
+      <div class="member-btn-nim">2026015</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(16,this)">
+      <div class="member-btn-name">Putri Handayani</div>
+      <div class="member-btn-nim">2026016</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(17,this)">
+      <div class="member-btn-name">Qori Aulia</div>
+      <div class="member-btn-nim">2026017</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(18,this)">
+      <div class="member-btn-name">Rizky Maulana</div>
+      <div class="member-btn-nim">2026018</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(19,this)">
+      <div class="member-btn-name">Sari Dewi</div>
+      <div class="member-btn-nim">2026019</div>
+    </button>
+  
+    <button class="member-btn" onclick="selectMemberLogin(20,this)">
+      <div class="member-btn-name">Taufik Hidayat</div>
+      <div class="member-btn-nim">2026020</div>
+    </button>
+  </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="loginAsMember()">▶ Masuk sebagai Anggota</button>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div id="admin-login-section" style="display: block;">
+      <div style="font-size:11px;color:var(--text3);margin-bottom:14px;font-family:var(--mono)">Admin memiliki akses penuh: tambah/edit/hapus data, share, dan kelola kelas.</div>
+      <div class="form-group"><label class="form-label">Username</label><input class="form-input" id="al-username" placeholder="admin1 atau admin2" onkeydown="if(event.key==='Enter')loginAsAdmin()"></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="al-password" placeholder="Password..." onkeydown="if(event.key==='Enter')loginAsAdmin()"></div>
+      <div id="admin-login-error" style="color: var(--red); font-size: 12px; margin-bottom: 10px; display: none;">Username atau password salah!</div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="loginAsAdmin()">🔐 Masuk sebagai Admin</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app" class="active">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="logo-area">
+      <div class="logo-badge">
+        <div class="logo-icon">R2</div>
+        <div>
+          <div class="logo-text">PUSAT TUGAS R2</div>
+          <div class="logo-sub">STAINSAR KEPRI 2026</div>
+        </div>
+      </div>
+      <div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-top:4px"><span class="live-dot"></span>Sistem Aktif</div>
+    </div>
+    <div style="padding:8px 0;flex:1;overflow-y:auto">
+      <div class="nav-section">Menu Utama</div>
+      <div class="nav-item" onclick="showPage('dashboard')"><span class="nav-icon">📊</span>Dashboard</div>
+      <div class="nav-item" onclick="showPage('tugas')"><span class="nav-icon">📋</span>Semua Tugas<span class="nav-badge" id="total-badge">3</span></div>
+      <div class="nav-item" onclick="showPage('deadline')"><span class="nav-icon">⏰</span>Deadline<span class="nav-badge red" id="urgent-badge">0</span></div>
+      <div class="nav-item" onclick="showPage('matkul')"><span class="nav-icon">📚</span>Mata Kuliah</div>
+      <div class="nav-item" onclick="showPage('drive')"><span class="nav-icon">📁</span>Google Drive</div>
+      <div class="nav-section">Kelas</div>
+      <div class="nav-item" onclick="showPage('anggota')"><span class="nav-icon">👥</span>Anggota Kelas</div>
+      <div class="nav-item" onclick="showPage('pengumuman')"><span class="nav-icon">📢</span>Pengumuman<span class="nav-badge" id="ann-badge">1</span></div>
+      <div class="nav-item" onclick="showPage('keuangan')"><span class="nav-icon">💰</span>Laporan Keuangan</div>
+      <div class="nav-section" id="nav-admin-section" style="display: flex;">Admin</div>
+      <div class="nav-item" id="nav-settings" onclick="showPage('settings')" style="display: flex;"><span class="nav-icon">⚙️</span>Pengaturan</div>
+      <div class="nav-item active" id="nav-manage" onclick="showPage('manage')" style="display: flex;"><span class="nav-icon">🛠️</span>Kelola Data</div>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="sb-avatar" style="background: rgba(0, 212, 170, 0.15); color: var(--teal);">A1</div>
+        <div class="user-info">
+          <div class="user-name" id="sb-name">Admin Kelas 1</div>
+          <div class="user-nim" id="sb-nim"></div>
+          <div class="user-role" id="sb-role">🛡️ Admin</div>
+        </div>
+        <div class="user-dot"></div>
+      </div>
+      <button class="btn btn-danger" style="width:100%;margin-top:8px;justify-content:center;font-size:12px" onclick="doLogout()">🚪 Logout</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="icon-btn icon-btn-teal" onclick="toggleSidebar()" style="display:none" id="menu-btn">☰</button>
+        <div>
+          <div class="page-title" id="page-title">Admin <span>Panel</span></div>
+          <div style="font-size:11px;color:var(--text3);font-family:var(--mono)" id="clock-display">Sel, 28 Apr 2026, 22.22</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span id="role-badge-top" style="display: inline-flex;"><span class="badge badge-red">🛡️ Admin</span></span>
+        <button class="btn btn-primary" id="add-task-btn" style="display: flex;" onclick="openAddModal()">➕ Tambah Tugas</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD PAGE -->
+    <div class="content section-page" id="page-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Total Tugas</div><div class="stat-value teal" id="dash-total">3</div><div class="stat-sub">Tugas terdaftar</div><div class="stat-icon">📋</div></div>
+        <div class="stat-card"><div class="stat-label">Mendesak</div><div class="stat-value red" id="dash-urgent">0</div><div class="stat-sub">≤ 3 hari lagi</div><div class="stat-icon">🔴</div></div>
+        <div class="stat-card"><div class="stat-label">Anggota</div><div class="stat-value gold" id="dash-members">18</div><div class="stat-sub">Mahasiswa aktif</div><div class="stat-icon">👥</div></div>
+        <div class="stat-card"><div class="stat-label">Mata Kuliah</div><div class="stat-value green" id="dash-matkul">7</div><div class="stat-sub">Semester ini</div><div class="stat-icon">📚</div></div>
+      </div>
+      <div class="main-grid">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">📋 Tugas Terbaru</div><button class="btn btn-ghost btn-sm" onclick="showPage('tugas')">Lihat Semua →</button></div>
+          <table><thead><tr><th>TUGAS</th><th>MATA KULIAH</th><th>DEADLINE</th><th>STATUS</th></tr></thead><tbody id="dash-tbody"><tr><td><div class="task-name">PPT Pengembangan Supervisi Pendidikan Islam</div><div class="task-desc">Presentasi</div></td>
+    <td><span class="badge badge-gold">PSPI</span></td>
+    <td><span class="deadline soon">04 Mei 2026</span></td>
+    <td><span class="badge badge-gold">6 hari lagi</span></td></tr><tr><td><div class="task-name">PPT Makalah Evaluasi Program Pendidikan (Kelompok)</div><div class="task-desc">Presentasi</div></td>
+    <td><span class="badge badge-purple">EPP</span></td>
+    <td><span class="deadline soon">04 Mei 2026</span></td>
+    <td><span class="badge badge-gold">6 hari lagi</span></td></tr><tr><td><div class="task-name">Makalah Evaluasi Program Pendidikan (Kelompok)</div><div class="task-desc">Makalah</div></td>
+    <td><span class="badge badge-purple">EPP</span></td>
+    <td><span class="deadline soon">04 Mei 2026</span></td>
+    <td><span class="badge badge-gold">6 hari lagi</span></td></tr></tbody></table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="panel"><div class="panel-header"><div class="panel-title">⏰ Deadline Terdekat</div></div><div id="dash-deadline-list" style="max-height:260px;overflow-y:auto"><div class="deadline-item">
+      <div style="min-width:40px;text-align:center">
+        <div class="deadline-day" style="color:var(--gold)">4</div>
+        <div class="deadline-month">Mei</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="deadline-task">PPT Pengembangan Supervisi Pendidikan Islam</div>
+        <div class="deadline-course">Pengembangan Supervisi Pendidikan Islam</div>
+      </div>
+      <span class="badge badge-gold" style="font-size:10px">6 hari lagi</span>
+    </div><div class="deadline-item">
+      <div style="min-width:40px;text-align:center">
+        <div class="deadline-day" style="color:var(--gold)">4</div>
+        <div class="deadline-month">Mei</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="deadline-task">PPT Makalah Evaluasi Program Pendidikan (Kelompok)</div>
+        <div class="deadline-course">Evaluasi Program Pendidikan</div>
+      </div>
+      <span class="badge badge-gold" style="font-size:10px">6 hari lagi</span>
+    </div><div class="deadline-item">
+      <div style="min-width:40px;text-align:center">
+        <div class="deadline-day" style="color:var(--gold)">4</div>
+        <div class="deadline-month">Mei</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="deadline-task">Makalah Evaluasi Program Pendidikan (Kelompok)</div>
+        <div class="deadline-course">Evaluasi Program Pendidikan</div>
+      </div>
+      <span class="badge badge-gold" style="font-size:10px">6 hari lagi</span>
+    </div></div></div>
+          <div class="panel"><div class="panel-header"><div class="panel-title">📢 Pengumuman</div></div><div id="dash-ann-list" style="max-height:180px;overflow-y:auto">
+    <div style="padding:10px 16px;border-bottom:1px solid var(--border)">
+      <div style="font-size:12px;font-weight:700;color:var(--gold)">Selamat Datang di Pusat Tugas R2!</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:2px">15 Jan 2026</div>
+    </div>
+  </div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TUGAS PAGE -->
+    <div class="content section-page" id="page-tugas">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📋 Daftar Semua Tugas</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="view-toggle">
+              <button class="view-btn active" id="view-table-btn" onclick="setView('table')">☰</button>
+              <button class="view-btn" id="view-card-btn" onclick="setView('card')">⊞</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="tugas-add-btn" style="display: flex;" onclick="openAddModal()">➕ Tambah</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <input class="search-box" placeholder="🔍 Cari tugas, dosen, atau mata kuliah..." oninput="filterTugas(this.value)">
+          <select class="select-box" onchange="filterByMatkul(this.value)" id="filter-matkul"><option value="">Semua Matkul</option><option value="MK01">Kepemimpinan Kepala Sekolah/Madrasah</option><option value="MK02">Evaluasi Program Pendidikan</option><option value="MK03">Pengembangan Supervisi Pendidikan Islam</option><option value="MK04">Perencanaan Pengembangan Pendidikan Islam</option><option value="MK05">Metodologi Penelitian Manajemen Pendidikan</option><option value="MK06">Pengembangan Sistem informasi Pendidikan</option><option value="MK1777389237688">Analisis Kebijakan Pendidikan Islam</option></select>
+          <select class="select-box" onchange="filterByStatus(this.value)">
+            <option value="">Semua Status</option><option value="urgent">Mendesak</option><option value="soon">Segera</option><option value="ok">Masih Jauh</option>
+          </select>
+        </div>
+        <div id="tugas-table-view">
+          <table><thead><tr><th>TUGAS</th><th>MATA KULIAH</th><th>DOSEN</th><th>DEADLINE</th><th>FILE</th><th>STATUS</th><th id="action-col" style="display: table-cell;">AKSI</th></tr></thead><tbody id="tugas-tbody"><tr>
+        <td><div class="task-name">PPT Pengembangan Supervisi Pendidikan Islam</div><div class="task-desc">Presentasi </div></td>
+        <td><span class="badge badge-gold">PSPI</span><div style="font-size:11px;color:var(--text3);margin-top:3px">Pengembangan Supervisi Pendidikan Islam</div></td>
+        <td style="font-size:12px;color:var(--text2)">Dr. Amrul Luthfi, M.Pd</td>
+        <td><span class="deadline soon">04 Mei 2026, 16.00</span></td>
+        <td>
+          <a href="https://drive.google.com/drive/folders/1yHMIAroG50jYvkXd5Mn5NPm-mOxRiPhr?usp=drive_link" target="_blank" class="icon-btn icon-btn-blue" title="Buka file">📄</a>
+          
+          
+        </td>
+        <td><span class="badge badge-gold">6 hari lagi</span></td>
+        <td id="action-col" style="display:table-cell">
+          <div class="action-btns">
+            <button class="icon-btn icon-btn-gold" onclick="editTask('ID1777389531504_h0714')" title="Edit">✏️</button>
+            <button class="icon-btn icon-btn-red" onclick="deleteTask('ID1777389531504_h0714')" title="Hapus">🗑️</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td><div class="task-name">PPT Makalah Evaluasi Program Pendidikan (Kelompok)</div><div class="task-desc">Presentasi · II.	Kembangkan tema bahsan tersebut di a..</div></td>
+        <td><span class="badge badge-purple">EPP</span><div style="font-size:11px;color:var(--text3);margin-top:3px">Evaluasi Program Pendidikan</div></td>
+        <td style="font-size:12px;color:var(--text2)">Dr. Muhammad Lazim, Lc. M.A</td>
+        <td><span class="deadline soon">04 Mei 2026, 16.00</span></td>
+        <td>
+          <a href="https://drive.google.com/drive/folders/1hAkCJbbe_s44sWZxCIlV4COIktkoSIcf?usp=drive_link" target="_blank" class="icon-btn icon-btn-blue" title="Buka file">📄</a>
+          
+          
+        </td>
+        <td><span class="badge badge-gold">6 hari lagi</span></td>
+        <td id="action-col" style="display:table-cell">
+          <div class="action-btns">
+            <button class="icon-btn icon-btn-gold" onclick="editTask('ID1777389468223_arhu4')" title="Edit">✏️</button>
+            <button class="icon-btn icon-btn-red" onclick="deleteTask('ID1777389468223_arhu4')" title="Hapus">🗑️</button>
+          </div>
+        </td>
+      </tr><tr>
+        <td><div class="task-name">Makalah Evaluasi Program Pendidikan (Kelompok)</div><div class="task-desc">Makalah · II.	Kembangkan tema bahsan tersebut di a..</div></td>
+        <td><span class="badge badge-purple">EPP</span><div style="font-size:11px;color:var(--text3);margin-top:3px">Evaluasi Program Pendidikan</div></td>
+        <td style="font-size:12px;color:var(--text2)">Dr. Muhammad Lazim, Lc. M.A</td>
+        <td><span class="deadline soon">04 Mei 2026, 16.00</span></td>
+        <td>
+          <a href="https://drive.google.com/drive/folders/1hAkCJbbe_s44sWZxCIlV4COIktkoSIcf?usp=drive_link" target="_blank" class="icon-btn icon-btn-blue" title="Buka file">📄</a>
+          
+          
+        </td>
+        <td><span class="badge badge-gold">6 hari lagi</span></td>
+        <td id="action-col" style="display:table-cell">
+          <div class="action-btns">
+            <button class="icon-btn icon-btn-gold" onclick="editTask('ID1777389406411_i7uv1')" title="Edit">✏️</button>
+            <button class="icon-btn icon-btn-red" onclick="deleteTask('ID1777389406411_i7uv1')" title="Hapus">🗑️</button>
+          </div>
+        </td>
+      </tr></tbody></table>
+        </div>
+        <div id="tugas-card-view" style="display:none"><div class="cards-grid" id="tugas-cards"></div></div>
+      </div>
+    </div>
+
+    <!-- DEADLINE PAGE -->
+    <div class="content section-page" id="page-deadline">
+      <div class="main-grid">
+        <div class="panel"><div class="panel-header"><div class="panel-title">⏰ Kalender Deadline</div></div><div id="deadline-list-full"><div class="empty-state"><div class="empty-icon">🎉</div><div class="empty-text">Tidak ada deadline</div></div></div></div>
+        <div><div class="panel"><div class="panel-header"><div class="panel-title">📊 Ringkasan</div></div><div style="padding:16px" id="deadline-summary">
+    <div style="margin-bottom:12px"><span class="badge badge-red">🔴 Mendesak: 1</span></div>
+    <div style="margin-bottom:12px"><span class="badge badge-gold">🟡 Segera: 1</span></div>
+    <div style="margin-bottom:12px"><span class="badge badge-green">🟢 Masih jauh: 1</span></div>
+    <div style="margin-top:14px;font-size:11px;color:var(--text3);font-family:var(--mono)">Total: 3 tugas</div>
+  </div></div></div>
+      </div>
+    </div>
+
+    <!-- MATKUL PAGE -->
+    <div class="content section-page" id="page-matkul">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+        <div>
+          <div style="font-size:15px;font-weight:700;color:var(--text)">📚 Mata Kuliah &amp; Dosen</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:3px;font-family:var(--mono)">Semester ini — STAINSAR Kepri 2026</div>
+        </div>
+        <button class="btn btn-primary" id="btn-add-matkul" style="display: flex;" onclick="openMatkulModal()">➕ Tambah Mata Kuliah</button>
+      </div>
+      <div id="matkul-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px"><div class="matkul-card">
+      <div class="matkul-card-header">
+        <div class="matkul-icon-big" style="background:rgba(0,212,170,0.15);color:var(--teal)">KKSM</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--text)">Kepemimpinan Kepala Sekolah/Madrasah</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;font-family:var(--mono)">MK01</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="icon-btn icon-btn-gold" onclick="openMatkulEdit('MK01')" title="Edit">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteMatkul('MK01')" title="Hapus">🗑️</button>
+        </div>
+      </div>
+      <div class="matkul-card-body">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
+          <span style="font-size:14px">👨‍🏫</span>
+          <span style="font-size:12px;color:var(--text2)">Dr. Nahrim Ajmain, M. A.</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span class="badge badge-teal">0 Tugas</span>
+          
+        </div>
+        
+      </div>
+    </div><div class="matkul-card">
+      <div class="matkul-card-header">
+        <div class="matkul-icon-big" style="background:rgba(204,93,232,0.15);color:var(--purple)">EPP</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--text)">Evaluasi Program Pendidikan</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;font-family:var(--mono)">MK02</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="icon-btn icon-btn-gold" onclick="openMatkulEdit('MK02')" title="Edit">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteMatkul('MK02')" title="Hapus">🗑️</button>
+        </div>
+      </div>
+      <div class="matkul-card-body">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
+          <span style="font-size:14px">👨‍🏫</span>
+          <span style="font-size:12px;color:var(--text2)">Dr. Muhammad Lazim, Lc. M.A</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span class="badge badge-teal">2 Tugas</span>
+          
+        </div>
+        <div style="margin-top:10px"><div style="font-size:11px;color:var(--text3);padding:4px 0;border-top:1px solid var(--border)">• PPT Makalah Evaluasi Program Pendidikan (Kelompok)</div><div style="font-size:11px;color:var(--text3);padding:4px 0;border-top:1px solid var(--border)">• Makalah Evaluasi Program Pendidikan (Kelompok)</div></div>
+      </div>
+    </div><div class="matkul-card">
+      <div class="matkul-card-header">
+        <div class="matkul-icon-big" style="background:rgba(240,192,64,0.15);color:var(--gold)">PSPI</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--text)">Pengembangan Supervisi Pendidikan Islam</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;font-family:var(--mono)">MK03</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="icon-btn icon-btn-gold" onclick="openMatkulEdit('MK03')" title="Edit">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteMatkul('MK03')" title="Hapus">🗑️</button>
+        </div>
+      </div>
+      <div class="matkul-card-body">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
+          <span style="font-size:14px">👨‍🏫</span>
+          <span style="font-size:12px;color:var(--text2)">Dr. Drs. Almahfuz, M. Si</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span class="badge badge-teal">1 Tugas</span>
+          
+        </div>
+        <div style="margin-top:10px"><div style="font-size:11px;color:var(--text3);padding:4px 0;border-top:1px solid var(--border)">• PPT Pengembangan Supervisi Pendidikan Islam</div></div>
+      </div>
+    </div><div class="matkul-card">
+      <div class="matkul-card-header">
+        <div class="matkul-icon-big" style="background:rgba(81,207,102,0.15);color:var(--green)">PPPI</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--text)">Perencanaan Pengembangan Pendidikan Islam</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;font-family:var(--mono)">MK04</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="icon-btn icon-btn-gold" onclick="openMatkulEdit('MK04')" title="Edit">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteMatkul('MK04')" title="Hapus">🗑️</button>
+        </div>
+      </div>
+      <div class="matkul-card-body">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
+          <span style="font-size:14px">👨‍🏫</span>
+          <span style="font-size:12px;color:var(--text2)">Dr. Imam Subekti, M.Pd.I</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span class="badge badge-teal">0 Tugas</span>
+          
+        </div>
+        
+      </div>
+    </div><div class="matkul-card">
+      <div class="matkul-card-header">
+        <div class="matkul-icon-big" style="background:rgba(255,140,66,0.15);color:var(--orange)">MPL</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--text)">Metodologi Penelitian Manajemen Pendidikan</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;font-family:var(--mono)">MK05</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="icon-btn icon-btn-gold" onclick="openMatkulEdit('MK05')" title="Edit">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteMatkul('MK05')" title="Hapus">🗑️</button>
+        </div>
+      </div>
+      <div class="matkul-card-body">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
+          <span style="font-size:14px">👨‍🏫</span>
+          <span style="font-size:12px;color:var(--text2)">Dr. Ramandha Rudwi, M.Pd</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span class="badge badge-teal">0 Tugas</span>
+          
+        </div>
+        
+      </div>
+    </div><div class="matkul-card">
+      <div class="matkul-card-header">
+        <div class="matkul-icon-big" style="background:rgba(255,140,66,0.15);color:var(--orange)">PSIP</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--text)">Pengembangan Sistem informasi Pendidikan</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;font-family:var(--mono)">MK06</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="icon-btn icon-btn-gold" onclick="openMatkulEdit('MK06')" title="Edit">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteMatkul('MK06')" title="Hapus">🗑️</button>
+        </div>
+      </div>
+      <div class="matkul-card-body">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
+          <span style="font-size:14px">👨‍🏫</span>
+          <span style="font-size:12px;color:var(--text2)">Dr. Nova Dwiyanti, M. Kom. I</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span class="badge badge-teal">0 Tugas</span>
+          
+        </div>
+        
+      </div>
+    </div><div class="matkul-card">
+      <div class="matkul-card-header">
+        <div class="matkul-icon-big" style="background:rgba(0,212,170,0.15);color:var(--teal)">AKPI</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--text)">Analisis Kebijakan Pendidikan Islam</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;font-family:var(--mono)">MK1777389237688</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="icon-btn icon-btn-gold" onclick="openMatkulEdit('MK1777389237688')" title="Edit">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteMatkul('MK1777389237688')" title="Hapus">🗑️</button>
+        </div>
+      </div>
+      <div class="matkul-card-body">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
+          <span style="font-size:14px">👨‍🏫</span>
+          <span style="font-size:12px;color:var(--text2)">Dr. M. Taufiq, M.Si.</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span class="badge badge-teal">0 Tugas</span>
+          
+        </div>
+        
+      </div>
+    </div></div>
+    </div>
+
+    <!-- DRIVE PAGE -->
+    <div class="content section-page" id="page-drive">
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">📁 Google Drive — Berkas Tugas</div><button class="btn btn-primary btn-sm" onclick="openDriveLink()">🔗 Buka Drive</button></div>
+        <div style="padding:20px">
+          <div style="background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:14px" id="drive-link-section">
+            <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:8px">🔗 Link Google Drive Kelas</div>
+            <div style="display:flex;gap:8px">
+              <input class="form-input" placeholder="https://drive.google.com/drive/folders/..." id="drive-folder-input" style="flex:1">
+              <button class="btn btn-primary btn-sm" id="btn-save-drive" onclick="saveDriveLink()" style="display: flex;">Simpan</button>
+            </div>
+            <div id="drive-current-link" style="margin-top:6px;font-size:11px;color:var(--text3);font-family:var(--mono)">Link tersimpan: https://drive.google.com/drive/folders/1DzoW2H86R6GtPdBwVW_v7R2vOQdsWazm?usp=drive_link</div>
+          </div>
+          <div id="drive-files-container"><div class="empty-state"><div class="empty-icon">📂</div><div class="empty-text">Belum ada file PDF yang ditautkan ke tugas</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ANGGOTA PAGE -->
+    <div class="content section-page" id="page-anggota">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">👥 Anggota Kelas R2</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="badge badge-teal" id="anggota-count-badge">18 Anggota</span>
+            <button class="btn btn-primary btn-sm" id="btn-add-anggota" style="display: flex;" onclick="openAddMemberModal()">➕ Tambah</button>
+          </div>
+        </div>
+        <div style="padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px" id="anggota-grid"><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(0,212,170,0.15);color:var(--teal)">
+        AP
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Ahmadi Putera</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370051</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(1)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(1)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(77,171,247,0.15);color:var(--blue)">
+        AH
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Aspan Hasibuan</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370053</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(2)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(2)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(240,192,64,0.15);color:var(--gold)">
+        B
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Basri</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370055</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(3)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(3)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(204,93,232,0.15);color:var(--purple)">
+        ER
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">E. Rosiana</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370058</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(4)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(4)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(81,207,102,0.15);color:var(--green)">
+        EI
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Eko Iskarisma</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370060</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(5)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(5)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(255,140,66,0.15);color:var(--orange)">
+        F
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Fakhriyansyah</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370061</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(6)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(6)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(0,212,170,0.15);color:var(--teal)">
+        FR
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Faridl Rusandi</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370062</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(7)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(7)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(77,171,247,0.15);color:var(--blue)">
+        KA
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Khairul Azhar Saragih</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370069</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(8)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(8)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(255,140,66,0.15);color:var(--orange)">
+        LI
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Lalu Ismayadi</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370070</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(9)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(9)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(204,93,232,0.15);color:var(--purple)">
+        M
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">M.Amirulmukminin</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370072</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(10)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(10)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(240,192,64,0.15);color:var(--gold)">
+        M
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Mardiyana</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370073</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(11)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(11)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(0,212,170,0.15);color:var(--teal)">
+        MM
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Muh. Mukhlis</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370076</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(12)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(12)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(77,171,247,0.15);color:var(--blue)">
+        MS
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Muhammad Safar</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370078</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(13)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(13)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(81,207,102,0.15);color:var(--green)">
+        N
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Nurrafilisa</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370082</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(14)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(14)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(240,192,64,0.15);color:var(--gold)">
+        RS
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Rahmi Syaidah</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370084</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(15)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(15)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(204,93,232,0.15);color:var(--purple)">
+        S
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Sahuri</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370087</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(16)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(16)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(0,212,170,0.15);color:var(--teal)">
+        S
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Syafitriandy</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370091</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(17)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(17)" title="Hapus">🗑️</button>
+      </div>
+    </div><div class="member-card">
+      <div class="member-avatar-big" style="background:rgba(77,171,247,0.15);color:var(--blue)">
+        S
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">Syahputra</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">25861370092</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 0 upload</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(18)" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(18)" title="Hapus">🗑️</button>
+      </div>
+    </div></div>
+      </div>
+    </div>
+
+    <!-- PENGUMUMAN PAGE -->
+    <div class="content section-page" id="page-pengumuman">
+      <div style="max-width:720px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div style="font-size:16px;font-weight:800">📢 Pengumuman</div>
+          <button class="btn btn-primary btn-sm" id="add-ann-btn" style="display: flex;" onclick="openAnnModal()">➕ Tambah</button>
+        </div>
+        <div id="pengumuman-list">
+    <div class="ann-card penting">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div style="font-size:14px;font-weight:700">Selamat Datang di Pusat Tugas R2!</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="badge badge-gold">penting</span>
+          <button class="icon-btn icon-btn-red" onclick="deleteAnn('ANN001')">🗑️</button>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">Platform ini adalah pusat informasi tugas kelas R2 STAINSAR Kepri 2026. Semua tugas, deadline, dan berkas tersedia di sini.</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;font-family:var(--mono)">Admin · 15 Jan 2026</div>
+    </div>
+  </div>
+      </div>
+    </div>
+
+    <!-- KEUANGAN PAGE -->
+    <div class="content section-page" id="page-keuangan">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;flex-wrap:wrap;gap:12px">
+        <div>
+          <div style="font-size:15px;font-weight:800">💰 Laporan Keuangan Kelas R2</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:3px;font-family:var(--mono)">Data tersimpan otomatis di browser</div>
+        </div>
+        <div style="display: flex; gap: 8px;" id="keu-action-btns">
+          <button class="btn btn-success btn-sm" onclick="openKeuModal('pemasukan')">➕ Pemasukan</button>
+          <button class="btn btn-danger btn-sm" onclick="openKeuModal('pengeluaran')">➖ Pengeluaran</button>
+        </div>
+      </div>
+      <div class="keu-summary">
+        <div class="keu-stat"><div class="keu-label">💚 Total Pemasukan</div><div class="keu-amount in" id="keu-total-in">Rp 700.000</div><div style="font-size:10px;color:var(--text3);margin-top:4px" id="keu-in-count">1 transaksi</div></div>
+        <div class="keu-stat"><div class="keu-label">❤️ Total Pengeluaran</div><div class="keu-amount out" id="keu-total-out">Rp 0</div><div style="font-size:10px;color:var(--text3);margin-top:4px" id="keu-out-count">0 transaksi</div></div>
+        <div class="keu-stat"><div class="keu-label">💎 Saldo Kas</div><div class="keu-amount saldo" id="keu-saldo">Rp 700.000</div><div style="font-size:10px;color:var(--text3);margin-top:4px">Saldo tersedia</div></div>
+      </div>
+      <div class="keu-table-wrap">
+        <div class="keu-tabs">
+          <span class="keu-tab active" onclick="switchKeuTab('transaksi',this)">📜 Riwayat Transaksi</span>
+          <span class="keu-tab" onclick="switchKeuTab('iuran',this)">👤 Iuran Anggota</span>
+          <span class="keu-tab" onclick="switchKeuTab('rekap',this)">📊 Rekap Bulanan</span>
+        </div>
+        <div id="keu-tab-transaksi" style="display: block;">
+          <div style="padding:10px 14px;border-bottom:1px solid var(--border);display:flex;gap:8px;flex-wrap:wrap">
+            <input class="search-box" placeholder="🔍 Cari transaksi..." oninput="filterKeu(this.value)" style="flex:1;min-width:140px">
+            <select class="select-box" onchange="filterKeuType(this.value)"><option value="">Semua Tipe</option><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option></select>
+          </div>
+          <div class="keu-tr" style="background:rgba(255,255,255,0.02)">
+            <div class="keu-cell" style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);color:var(--text3)">DESKRIPSI</div>
+            <div class="keu-cell" style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);color:var(--text3)">KATEGORI</div>
+            <div class="keu-cell" style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);color:var(--text3)">JUMLAH</div>
+            <div class="keu-cell" style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);color:var(--text3)">TANGGAL</div>
+            <div class="keu-cell" style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--mono);color:var(--text3)">AKSI</div>
+          </div>
+          <div id="keu-list">
+    <div class="keu-tr">
+      <div class="keu-cell desc">TOTAL KAS</div>
+      <div class="keu-cell"><span class="badge badge-green">Iuran</span></div>
+      <div class="keu-cell amount-in">+ Rp 700.000</div>
+      <div class="keu-cell date">28 Apr 2026</div>
+      <div class="keu-cell">
+        <div class="action-btns">
+          <button class="icon-btn icon-btn-gold" onclick="editKeu('ID1777388879991_9i1wz')">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteKeu('ID1777388879991_9i1wz')">🗑️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+        </div>
+        <div id="keu-tab-iuran" style="display: none;">
+          <div style="padding:14px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <div style="font-size:13px;font-weight:700">Status Iuran Anggota</div>
+              <div style="font-size:11px;color:var(--text3);margin-top:2px;font-family:var(--mono)">Nominal: <span style="color:var(--gold);font-weight:700" id="nominal-iuran-display">Rp 30.000</span></div>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;" id="iuran-nominal-section">
+              <input class="form-input" type="number" placeholder="Nominal..." id="iuran-nominal-input" style="width:130px" value="50000">
+              <button class="btn btn-primary btn-sm" onclick="setNominalIuran()">Set</button>
+            </div>
+          </div>
+          <div style="padding:12px 16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+              <div style="display:flex;gap:8px"><span class="badge badge-green" id="iuran-lunas-count">8 Lunas</span><span class="badge badge-red" id="iuran-belum-count">10 Belum</span></div>
+              <div style="font-size:11px;color:var(--text3);font-family:var(--mono)">Terkumpul: <span style="color:var(--teal);font-weight:700" id="iuran-terkumpul">Rp 240.000</span></div>
+            </div>
+            <div class="iuran-progress"><div class="iuran-fill" id="iuran-bar" style="width: 44.4444%;"></div></div>
+            <div class="keu-iuran-grid" id="iuran-grid">
+    <div class="keu-member-row " onclick="toggleIuran(1)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Ahmadi Putera</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370051</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  
+    <div class="keu-member-row " onclick="toggleIuran(2)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Aspan Hasibuan</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370053</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  
+    <div class="keu-member-row lunas" onclick="toggleIuran(3)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Basri</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370055</div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">✓</span>
+    </div>
+  
+    <div class="keu-member-row lunas" onclick="toggleIuran(4)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">E. Rosiana</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370058</div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">✓</span>
+    </div>
+  
+    <div class="keu-member-row " onclick="toggleIuran(5)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Eko Iskarisma</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370060</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  
+    <div class="keu-member-row " onclick="toggleIuran(6)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Fakhriyansyah</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370061</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  
+    <div class="keu-member-row lunas" onclick="toggleIuran(7)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Faridl Rusandi</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370062</div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">✓</span>
+    </div>
+  
+    <div class="keu-member-row lunas" onclick="toggleIuran(8)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Khairul Azhar Saragih</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370069</div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">✓</span>
+    </div>
+  
+    <div class="keu-member-row " onclick="toggleIuran(9)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Lalu Ismayadi</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370070</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  
+    <div class="keu-member-row lunas" onclick="toggleIuran(10)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">M.Amirulmukminin</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370072</div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">✓</span>
+    </div>
+  
+    <div class="keu-member-row lunas" onclick="toggleIuran(11)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Mardiyana</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370073</div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">✓</span>
+    </div>
+  
+    <div class="keu-member-row " onclick="toggleIuran(12)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Muh. Mukhlis</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370076</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  
+    <div class="keu-member-row " onclick="toggleIuran(13)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Muhammad Safar</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370078</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  
+    <div class="keu-member-row lunas" onclick="toggleIuran(14)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Nurrafilisa</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370082</div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">✓</span>
+    </div>
+  
+    <div class="keu-member-row " onclick="toggleIuran(15)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Rahmi Syaidah</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370084</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  
+    <div class="keu-member-row " onclick="toggleIuran(16)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Sahuri</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370087</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  
+    <div class="keu-member-row lunas" onclick="toggleIuran(17)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Syafitriandy</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370091</div>
+      </div>
+      <span class="badge badge-green" style="font-size:10px">✓</span>
+    </div>
+  
+    <div class="keu-member-row " onclick="toggleIuran(18)">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">Syahputra</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">25861370092</div>
+      </div>
+      <span class="badge badge-red" style="font-size:10px">✗</span>
+    </div>
+  </div>
+            <div style="font-size:11px;color:var(--text3);text-align:center;margin-top:8px" id="iuran-toggle-hint">Klik nama untuk toggle lunas/belum</div>
+          </div>
+        </div>
+        <div id="keu-tab-rekap" style="display: none;"><div style="padding:16px" id="rekap-content">
+    <div style="background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;font-family:var(--mono)">2026-04</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div><span style="font-size:10px;color:var(--text3)">PEMASUKAN</span><div style="color:var(--green);font-weight:700;font-family:var(--mono)">+Rp 700.000</div></div>
+        <div><span style="font-size:10px;color:var(--text3)">PENGELUARAN</span><div style="color:var(--red);font-weight:700;font-family:var(--mono)">-Rp 0</div></div>
+        <div><span style="font-size:10px;color:var(--text3)">SALDO</span><div style="color:var(--teal);font-weight:700;font-family:var(--mono)">Rp 700.000</div></div>
+      </div>
+    </div>
+  </div></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS PAGE (ADMIN) -->
+    <div class="content section-page" id="page-settings">
+      <div style="max-width:640px">
+        <div class="share-bar">
+          <div>
+            <div style="font-size:14px;font-weight:700">📤 Bagikan Aplikasi</div>
+            <div style="font-size:11px;color:var(--text3);margin-top:3px;font-family:var(--mono)">Bagikan file HTML ini ke anggota kelas — semua data tersimpan otomatis</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" onclick="exportAndDownload()">💾 Download &amp; Simpan</button>
+            <button class="btn btn-ghost btn-sm" onclick="copyShareLink()">🔗 Copy Link WhatsApp</button>
+          </div>
+        </div>
+        <!-- ANGGOTA MANAGEMENT -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div class="settings-title" style="margin:0">👥 Kelola Anggota</div>
+            <button class="btn btn-primary btn-sm" onclick="openAddMemberModal()">➕ Tambah Anggota</button>
+          </div>
+          <div id="settings-member-list" style="display:flex;flex-direction:column;gap:6px;max-height:320px;overflow-y:auto">
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,212,170,0.15);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">AP</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Ahmadi Putera</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370051</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(1)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(1)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(77,171,247,0.15);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">AH</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Aspan Hasibuan</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370053</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(2)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(2)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(240,192,64,0.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">B</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Basri</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370055</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(3)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(3)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(204,93,232,0.15);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">ER</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">E. Rosiana</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370058</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(4)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(4)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(81,207,102,0.15);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">EI</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Eko Iskarisma</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370060</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(5)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(5)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(255,140,66,0.15);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">F</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Fakhriyansyah</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370061</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(6)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(6)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,212,170,0.15);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">FR</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Faridl Rusandi</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370062</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(7)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(7)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(77,171,247,0.15);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">KA</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Khairul Azhar Saragih</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370069</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(8)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(8)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(255,140,66,0.15);color:var(--orange);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">LI</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Lalu Ismayadi</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370070</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(9)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(9)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(204,93,232,0.15);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">M</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">M.Amirulmukminin</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370072</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(10)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(10)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(240,192,64,0.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">M</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Mardiyana</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370073</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(11)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(11)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,212,170,0.15);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">MM</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Muh. Mukhlis</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370076</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(12)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(12)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(77,171,247,0.15);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">MS</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Muhammad Safar</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370078</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(13)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(13)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(81,207,102,0.15);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">N</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Nurrafilisa</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370082</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(14)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(14)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(240,192,64,0.15);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">RS</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Rahmi Syaidah</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370084</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(15)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(15)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(204,93,232,0.15);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">S</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Sahuri</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370087</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(16)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(16)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(0,212,170,0.15);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">S</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Syafitriandy</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370091</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(17)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(17)">🗑️</button>
+      </div>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(77,171,247,0.15);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">S</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Syahputra</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">25861370092</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(18)">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(18)">🗑️</button>
+      </div>
+    </div>
+  </div>
+        </div>
+        <!-- MATKUL MANAGEMENT -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div class="settings-title" style="margin:0">📚 Kelola Mata Kuliah</div>
+            <button class="btn btn-primary btn-sm" onclick="openMatkulModal()">➕ Tambah</button>
+          </div>
+          <div id="settings-matkul-list" style="display:flex;flex-wrap:wrap;gap:8px">
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(0,212,170,0.15);border:1px solid var(--teal)44;border-radius:8px;cursor:pointer" onclick="openMatkulEdit('MK01')">
+      <span style="font-size:12px;font-weight:700;color:var(--teal)">KKSM</span>
+      <span style="font-size:11px;color:var(--text2)">Kepemimpinan Kepala Sekolah/Madrasah</span>
+      <button class="icon-btn icon-btn-red" style="width:22px;height:22px;font-size:11px" onclick="event.stopPropagation();deleteMatkul('MK01')">✕</button>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(204,93,232,0.15);border:1px solid var(--purple)44;border-radius:8px;cursor:pointer" onclick="openMatkulEdit('MK02')">
+      <span style="font-size:12px;font-weight:700;color:var(--purple)">EPP</span>
+      <span style="font-size:11px;color:var(--text2)">Evaluasi Program Pendidikan</span>
+      <button class="icon-btn icon-btn-red" style="width:22px;height:22px;font-size:11px" onclick="event.stopPropagation();deleteMatkul('MK02')">✕</button>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(240,192,64,0.15);border:1px solid var(--gold)44;border-radius:8px;cursor:pointer" onclick="openMatkulEdit('MK03')">
+      <span style="font-size:12px;font-weight:700;color:var(--gold)">PSPI</span>
+      <span style="font-size:11px;color:var(--text2)">Pengembangan Supervisi Pendidikan Islam</span>
+      <button class="icon-btn icon-btn-red" style="width:22px;height:22px;font-size:11px" onclick="event.stopPropagation();deleteMatkul('MK03')">✕</button>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(81,207,102,0.15);border:1px solid var(--green)44;border-radius:8px;cursor:pointer" onclick="openMatkulEdit('MK04')">
+      <span style="font-size:12px;font-weight:700;color:var(--green)">PPPI</span>
+      <span style="font-size:11px;color:var(--text2)">Perencanaan Pengembangan Pendidikan Islam</span>
+      <button class="icon-btn icon-btn-red" style="width:22px;height:22px;font-size:11px" onclick="event.stopPropagation();deleteMatkul('MK04')">✕</button>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(255,140,66,0.15);border:1px solid var(--orange)44;border-radius:8px;cursor:pointer" onclick="openMatkulEdit('MK05')">
+      <span style="font-size:12px;font-weight:700;color:var(--orange)">MPL</span>
+      <span style="font-size:11px;color:var(--text2)">Metodologi Penelitian Manajemen Pendidikan</span>
+      <button class="icon-btn icon-btn-red" style="width:22px;height:22px;font-size:11px" onclick="event.stopPropagation();deleteMatkul('MK05')">✕</button>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(255,140,66,0.15);border:1px solid var(--orange)44;border-radius:8px;cursor:pointer" onclick="openMatkulEdit('MK06')">
+      <span style="font-size:12px;font-weight:700;color:var(--orange)">PSIP</span>
+      <span style="font-size:11px;color:var(--text2)">Pengembangan Sistem informasi Pendidikan</span>
+      <button class="icon-btn icon-btn-red" style="width:22px;height:22px;font-size:11px" onclick="event.stopPropagation();deleteMatkul('MK06')">✕</button>
+    </div>
+  
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:rgba(0,212,170,0.15);border:1px solid var(--teal)44;border-radius:8px;cursor:pointer" onclick="openMatkulEdit('MK1777389237688')">
+      <span style="font-size:12px;font-weight:700;color:var(--teal)">AKPI</span>
+      <span style="font-size:11px;color:var(--text2)">Analisis Kebijakan Pendidikan Islam</span>
+      <button class="icon-btn icon-btn-red" style="width:22px;height:22px;font-size:11px" onclick="event.stopPropagation();deleteMatkul('MK1777389237688')">✕</button>
+    </div>
+  </div>
+        </div>
+        <!-- DRIVE SETTINGS -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px">
+          <div class="settings-title">📁 Google Drive</div>
+          <div style="display:flex;gap:8px">
+            <input class="form-input" placeholder="https://drive.google.com/drive/folders/..." id="drive-settings-input" style="flex:1">
+            <button class="btn btn-primary btn-sm" onclick="saveDriveLinkFromSettings()">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANAGE PAGE (Admin data management) -->
+    <div class="content section-page active" id="page-manage">
+      <div style="max-width:700px">
+        <div style="background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.2);border-radius:12px;padding:16px;margin-bottom:20px">
+          <div style="font-size:14px;font-weight:700;color:var(--red)">🛡️ Panel Admin</div>
+          <div style="font-size:12px;color:var(--text2);margin-top:4px">Area ini hanya untuk admin. Kelola semua tugas secara langsung.</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+          <div class="task-card" onclick="openAddModal()"><div style="font-size:24px;margin-bottom:8px">➕</div><div style="font-weight:700">Tambah Tugas Baru</div><div style="font-size:12px;color:var(--text3);margin-top:4px">Buat tugas dengan deadline</div></div>
+          <div class="task-card" onclick="showPage('settings')"><div style="font-size:24px;margin-bottom:8px">⚙️</div><div style="font-weight:700">Pengaturan Kelas</div><div style="font-size:12px;color:var(--text3);margin-top:4px">Kelola anggota dan matkul</div></div>
+          <div class="task-card" onclick="openAnnModal()"><div style="font-size:24px;margin-bottom:8px">📢</div><div style="font-weight:700">Buat Pengumuman</div><div style="font-size:12px;color:var(--text3);margin-top:4px">Kirim info ke seluruh kelas</div></div>
+          <div class="task-card" onclick="exportAndDownload()"><div style="font-size:24px;margin-bottom:8px">💾</div><div style="font-weight:700">Download &amp; Bagikan</div><div style="font-size:12px;color:var(--text3);margin-top:4px">Simpan dan share ke kelas</div></div>
+        </div>
+        <div class="settings-title">Semua Tugas Aktif</div>
+        <div id="admin-task-list"><div style="background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">PPT Pengembangan Supervisi Pendidikan Islam</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">Pengembangan Supervisi Pendidikan Islam · Dr. Amrul Luthfi, M.Pd </div>
+      </div>
+      <span class="badge badge-gold">6 hari lagi</span>
+      <div class="action-btns">
+        <button class="icon-btn icon-btn-gold" onclick="editTask('ID1777389531504_h0714')">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteTask('ID1777389531504_h0714')">🗑️</button>
+        <button class="icon-btn icon-btn-blue" onclick="window.open('https://drive.google.com/drive/folders/1yHMIAroG50jYvkXd5Mn5NPm-mOxRiPhr?usp=drive_link','_blank')">📄</button>
+      </div>
+    </div><div style="background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">PPT Makalah Evaluasi Program Pendidikan (Kelompok)</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">Evaluasi Program Pendidikan · Dr. Muhammad Lazim, Lc. M.A </div>
+      </div>
+      <span class="badge badge-gold">6 hari lagi</span>
+      <div class="action-btns">
+        <button class="icon-btn icon-btn-gold" onclick="editTask('ID1777389468223_arhu4')">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteTask('ID1777389468223_arhu4')">🗑️</button>
+        <button class="icon-btn icon-btn-blue" onclick="window.open('https://drive.google.com/drive/folders/1hAkCJbbe_s44sWZxCIlV4COIktkoSIcf?usp=drive_link','_blank')">📄</button>
+      </div>
+    </div><div style="background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">Makalah Evaluasi Program Pendidikan (Kelompok)</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">Evaluasi Program Pendidikan · Dr. Muhammad Lazim, Lc. M.A </div>
+      </div>
+      <span class="badge badge-gold">6 hari lagi</span>
+      <div class="action-btns">
+        <button class="icon-btn icon-btn-gold" onclick="editTask('ID1777389406411_i7uv1')">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteTask('ID1777389406411_i7uv1')">🗑️</button>
+        <button class="icon-btn icon-btn-blue" onclick="window.open('https://drive.google.com/drive/folders/1hAkCJbbe_s44sWZxCIlV4COIktkoSIcf?usp=drive_link','_blank')">📄</button>
+      </div>
+    </div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- ADD/EDIT TASK MODAL -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-title" id="modal-task-title">➕ Tambah <span>Tugas Baru</span></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Nama Tugas *</label><input class="form-input" placeholder="cth: Makalah Pengantar Hukum..." id="task-name"></div>
+      <div class="form-group"><label class="form-label">Mata Kuliah *</label><select class="form-select" id="task-matkul"><option value="MK01">Kepemimpinan Kepala Sekolah/Madrasah</option><option value="MK02">Evaluasi Program Pendidikan</option><option value="MK03">Pengembangan Supervisi Pendidikan Islam</option><option value="MK04">Perencanaan Pengembangan Pendidikan Islam</option><option value="MK05">Metodologi Penelitian Manajemen Pendidikan</option><option value="MK06">Pengembangan Sistem informasi Pendidikan</option><option value="MK1777389237688">Analisis Kebijakan Pendidikan Islam</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Nama Dosen</label><input class="form-input" placeholder="cth: Dr. Ahmad Fauzi, M.Ag" id="task-dosen"></div>
+      <div class="form-group"><label class="form-label">Deadline *</label><input class="form-input" type="datetime-local" id="task-deadline"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Jenis Tugas</label><select class="form-select" id="task-type"><option>Makalah</option><option>Resume</option><option>Latihan Soal</option><option>Presentasi</option><option>Laporan</option><option>Lainnya</option></select></div>
+      <div class="form-group"><label class="form-label">Link File PDF (opsional)</label><input class="form-input" placeholder="https://drive.google.com/..." id="task-file-link"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Deskripsi Tugas</label><textarea class="form-input" rows="3" placeholder="Penjelasan detail tentang tugas ini..." id="task-desc" style="resize:vertical"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('add-modal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveTask()">💾 Simpan Tugas</button>
+    </div>
+  </div>
+</div>
+
+<!-- MATKUL MODAL -->
+<div class="modal-overlay" id="matkul-modal">
+  <div class="modal" style="width:460px">
+    <div class="modal-title" id="matkul-modal-title">📚 Tambah <span>Mata Kuliah</span></div>
+    <div class="form-group"><label class="form-label">Kode Mata Kuliah *</label><input class="form-input" placeholder="cth: PHI, ULQ, FQM..." id="mk-code-input"></div>
+    <div class="form-group"><label class="form-label">Nama Mata Kuliah *</label><input class="form-input" placeholder="cth: Pengantar Hukum Islam" id="mk-name-input"></div>
+    <div class="form-group"><label class="form-label">Nama Dosen Pengampu</label><input class="form-input" placeholder="cth: Dr. Ahmad Fauzi, M.Ag" id="mk-dosen-input"></div>
+    <div class="form-group">
+      <label class="form-label">Warna</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="mk-color-picker">
+        <div onclick="selectMkColor('teal')" data-color="teal" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(0, 212, 170, 0.3); border: 2px solid rgb(0, 212, 170); cursor: pointer;"></div>
+        <div onclick="selectMkColor('blue')" data-color="blue" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(77, 171, 247, 0.2); border: 2px solid transparent; cursor: pointer;"></div>
+        <div onclick="selectMkColor('gold')" data-color="gold" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(240, 192, 64, 0.2); border: 2px solid transparent; cursor: pointer;"></div>
+        <div onclick="selectMkColor('green')" data-color="green" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(81, 207, 102, 0.2); border: 2px solid transparent; cursor: pointer;"></div>
+        <div onclick="selectMkColor('purple')" data-color="purple" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(204, 93, 232, 0.2); border: 2px solid transparent; cursor: pointer;"></div>
+        <div onclick="selectMkColor('orange')" data-color="orange" style="width: 30px; height: 30px; border-radius: 7px; background: rgba(255, 140, 66, 0.2); border: 2px solid transparent; cursor: pointer;"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('matkul-modal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveMatkul()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MEMBER MODAL -->
+<div class="modal-overlay" id="member-modal">
+  <div class="modal" style="width:440px">
+    <div class="modal-title" id="member-modal-title">✏️ Edit <span>Anggota</span></div>
+    <div class="form-group"><label class="form-label">Nama Lengkap *</label><input class="form-input" placeholder="cth: Ahmad Fauzan" id="mm-name"></div>
+    <div class="form-group"><label class="form-label">NIM *</label><input class="form-input" placeholder="cth: 2026001" id="mm-nim" style="font-family:var(--mono)"></div>
+    <div class="form-group">
+      <label class="form-label">Warna Avatar</label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" id="mm-color-picker">
+        <div onclick="selectMmColor('teal')" data-color="teal" style="width: 28px; height: 28px; border-radius: 6px; background: rgba(0, 212, 170, 0.3); border: 2px solid transparent; cursor: pointer;"></div>
+        <div onclick="selectMmColor('blue')" data-color="blue" style="width: 28px; height: 28px; border-radius: 6px; background: rgba(77, 171, 247, 0.2); border: 2px solid rgb(77, 171, 247); cursor: pointer;"></div>
+        <div onclick="selectMmColor('gold')" data-color="gold" style="width: 28px; height: 28px; border-radius: 6px; background: rgba(240, 192, 64, 0.2); border: 2px solid transparent; cursor: pointer;"></div>
+        <div onclick="selectMmColor('green')" data-color="green" style="width: 28px; height: 28px; border-radius: 6px; background: rgba(81, 207, 102, 0.2); border: 2px solid transparent; cursor: pointer;"></div>
+        <div onclick="selectMmColor('purple')" data-color="purple" style="width: 28px; height: 28px; border-radius: 6px; background: rgba(204, 93, 232, 0.2); border: 2px solid transparent; cursor: pointer;"></div>
+        <div onclick="selectMmColor('orange')" data-color="orange" style="width: 28px; height: 28px; border-radius: 6px; background: rgba(255, 140, 66, 0.2); border: 2px solid transparent; cursor: pointer;"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('member-modal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveMember()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- KEUANGAN MODAL -->
+<div class="modal-overlay" id="keu-modal">
+  <div class="modal" style="width:460px">
+    <div class="modal-title" id="keu-modal-title">💚 Tambah <span>Pemasukan</span></div>
+    <div class="form-group"><label class="form-label">Deskripsi *</label><input class="form-input" placeholder="cth: Iuran bulanan..." id="keu-desc-input"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Jumlah (Rp) *</label><input class="form-input" type="number" placeholder="50000" id="keu-amount-input"></div>
+      <div class="form-group"><label class="form-label">Tanggal *</label><input class="form-input" type="date" id="keu-date-input"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Kategori</label><select class="form-select" id="keu-cat-input"><option>Iuran</option><option>Dana Sosial</option><option>Print/Fotocopy</option><option>Konsumsi</option><option>ATK</option><option>Transport</option><option>Lain-lain</option></select></div>
+    <div class="form-group"><label class="form-label">Catatan (opsional)</label><textarea class="form-input" rows="2" placeholder="Keterangan tambahan..." id="keu-note-input" style="resize:none"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('keu-modal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveKeu()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- PENGUMUMAN MODAL -->
+<div class="modal-overlay" id="ann-modal">
+  <div class="modal" style="width:460px">
+    <div class="modal-title">📢 Buat <span>Pengumuman</span></div>
+    <div class="form-group"><label class="form-label">Judul</label><input class="form-input" placeholder="Judul pengumuman..." id="ann-title"></div>
+    <div class="form-group"><label class="form-label">Isi Pengumuman</label><textarea class="form-input" rows="4" placeholder="Tulis isi pengumuman..." id="ann-body" style="resize:vertical"></textarea></div>
+    <div class="form-group"><label class="form-label">Prioritas</label><select class="form-select" id="ann-priority"><option value="normal">Normal</option><option value="penting">Penting ⚠️</option><option value="urgent">Mendesak 🔴</option></select></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('ann-modal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveAnnouncement()">📢 Posting</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD TUGAS MODAL (untuk anggota) -->
+<div class="modal-overlay" id="upload-modal">
+  <div class="modal" style="width:440px">
+    <div class="modal-title">📎 Upload <span>Tugas</span></div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:14px">Upload link file tugas Anda ke Google Drive atau platform lainnya.</div>
+    <div class="form-group"><label class="form-label">Nama Tugas</label><input class="form-input" id="upload-task-name" readonly="" style="opacity:0.7"></div>
+    <div class="form-group"><label class="form-label">Link File (Google Drive / OneDrive / dll)</label><input class="form-input" placeholder="https://drive.google.com/file/..." id="upload-link"></div>
+    <div class="form-group"><label class="form-label">Catatan (opsional)</label><input class="form-input" placeholder="cth: Sudah selesai, mohon dicek..." id="upload-note"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('upload-modal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveUpload()">📤 Upload</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toast-icon">✅</span><span id="toast-msg">Tugas berhasil ditambahkan! ✅</span></div>
+
+<script>
+// ============ DEFAULT DATA ============
+const DEFAULT_DATA = {"tasks":[{"id":"ID1777389531504_h0714","name":"PPT Pengembangan Supervisi Pendidikan Islam","matkulId":"MK03","dosen":"Dr. Amrul Luthfi, M.Pd","deadline":"2026-05-04T09:00:00.000Z","type":"Presentasi","fileLink":"https://drive.google.com/drive/folders/1yHMIAroG50jYvkXd5Mn5NPm-mOxRiPhr?usp=drive_link","desc":"","createdBy":"Admin Kelas 1","createdAt":"2026-04-28T15:18:51.504Z"},{"id":"ID1777389468223_arhu4","name":"PPT Makalah Evaluasi Program Pendidikan (Kelompok)","matkulId":"MK02","dosen":"Dr. Muhammad Lazim, Lc. M.A","deadline":"2026-05-04T09:00:00.000Z","type":"Presentasi","fileLink":"https://drive.google.com/drive/folders/1hAkCJbbe_s44sWZxCIlV4COIktkoSIcf?usp=drive_link","desc":"II.\tKembangkan tema bahsan tersebut di atas dengan merefer kepada buku/referensi yang relevan bahasan.\nIII.\tSetiap kelompok bertugas untuk mempresentasikan tugas sesuai dengan jadwal terlampir di tabel di atas.\nIV.\tBatas akhir pengumpulan tugas makalah dan PPT hari SENIN, 4 MEI 2026, PKL. 16.00 WIB. Tugas diupload ke G-Drive MK dan WA GROUP dan dipresentasikan sesuai jadwal yang terlampir","createdBy":"Admin Kelas 1","createdAt":"2026-04-28T15:17:48.223Z"},{"id":"ID1777389406411_i7uv1","name":"Makalah Evaluasi Program Pendidikan (Kelompok)","matkulId":"MK02","dosen":"Dr. Muhammad Lazim, Lc. M.A","deadline":"2026-05-04T09:00:00.000Z","type":"Makalah","fileLink":"https://drive.google.com/drive/folders/1hAkCJbbe_s44sWZxCIlV4COIktkoSIcf?usp=drive_link","desc":"II.\tKembangkan tema bahsan tersebut di atas dengan merefer kepada buku/referensi yang relevan bahasan.\nIII.\tSetiap kelompok bertugas untuk mempresentasikan tugas sesuai dengan jadwal terlampir di tabel di atas.\nIV.\tBatas akhir pengumpulan tugas makalah dan PPT hari SENIN, 4 MEI 2026, PKL. 16.00 WIB. Tugas diupload ke G-Drive MK dan WA GROUP dan dipresentasikan sesuai jadwal yang terlampir","createdBy":"Admin Kelas 1","createdAt":"2026-04-28T15:16:46.411Z"}],"matkul":[{"id":"MK01","name":"Kepemimpinan Kepala Sekolah/Madrasah","kode":"KKSM","dosen":"Dr. Nahrim Ajmain, M. A.","color":"teal"},{"id":"MK02","name":"Evaluasi Program Pendidikan","kode":"EPP","dosen":"Dr. Muhammad Lazim, Lc. M.A","color":"purple"},{"id":"MK03","name":"Pengembangan Supervisi Pendidikan Islam","kode":"PSPI","dosen":"Dr. Drs. Almahfuz, M. Si","color":"gold"},{"id":"MK04","name":"Perencanaan Pengembangan Pendidikan Islam","kode":"PPPI","dosen":"Dr. Imam Subekti, M.Pd.I","color":"green"},{"id":"MK05","name":"Metodologi Penelitian Manajemen Pendidikan","kode":"MPL","dosen":"Dr. Ramandha Rudwi, M.Pd","color":"orange"},{"id":"MK06","name":"Pengembangan Sistem informasi Pendidikan","kode":"PSIP","dosen":"Dr. Nova Dwiyanti, M. Kom. I","color":"orange"},{"id":"MK1777389237688","kode":"AKPI","name":"Analisis Kebijakan Pendidikan Islam","dosen":"Dr. M. Taufiq, M.Si.","color":"teal"}],"members":[{"id":1,"name":"Ahmadi Putera","nim":"25861370051","avatar":"AP","color":"teal"},{"id":2,"name":"Aspan Hasibuan","nim":"25861370053","avatar":"AH","color":"blue"},{"id":3,"name":"Basri","nim":"25861370055","avatar":"B","color":"gold"},{"id":4,"name":"E. Rosiana","nim":"25861370058","avatar":"ER","color":"purple"},{"id":5,"name":"Eko Iskarisma","nim":"25861370060","avatar":"EI","color":"green"},{"id":6,"name":"Fakhriyansyah","nim":"25861370061","avatar":"F","color":"orange"},{"id":7,"name":"Faridl Rusandi","nim":"25861370062","avatar":"FR","color":"teal"},{"id":8,"name":"Khairul Azhar Saragih","nim":"25861370069","avatar":"KA","color":"blue"},{"id":9,"name":"Lalu Ismayadi","nim":"25861370070","avatar":"LI","color":"orange"},{"id":10,"name":"M.Amirulmukminin","nim":"25861370072","avatar":"M","color":"purple"},{"id":11,"name":"Mardiyana","nim":"25861370073","avatar":"M","color":"gold"},{"id":12,"name":"Muh. Mukhlis","nim":"25861370076","avatar":"MM","color":"teal"},{"id":13,"name":"Muhammad Safar","nim":"25861370078","avatar":"MS","color":"blue"},{"id":14,"name":"Nurrafilisa","nim":"25861370082","avatar":"N","color":"green"},{"id":15,"name":"Rahmi Syaidah","nim":"25861370084","avatar":"RS","color":"gold"},{"id":16,"name":"Sahuri","nim":"25861370087","avatar":"S","color":"purple"},{"id":17,"name":"Syafitriandy","nim":"25861370091","avatar":"S","color":"teal"},{"id":18,"name":"Syahputra","nim":"25861370092","avatar":"S","color":"blue"}],"admins":[{"id":"a1","username":"admin1","password":"admin2026","name":"Admin Kelas 1","avatar":"A1","color":"teal"},{"id":"a2","username":"admin2","password":"kelas2026","name":"Admin Kelas 2","avatar":"A2","color":"blue"}],"announcements":[{"id":"ANN001","title":"Selamat Datang di Pusat Tugas R2!","body":"Platform ini adalah pusat informasi tugas kelas R2 STAINSAR Kepri 2026. Semua tugas, deadline, dan berkas tersedia di sini.","priority":"penting","date":"2026-01-15","author":"Admin"}],"keuangan":{"transaksi":[{"id":"ID1777388879991_9i1wz","desc":"TOTAL KAS","jenis":"pemasukan","jumlah":700000,"tanggal":"2026-04-28","kategori":"Iuran","catatan":""}],"iuran":{"3":true,"4":true,"7":true,"8":true,"10":true,"11":true,"14":true,"17":true},"nominalIuran":30000},"driveLink":"https://drive.google.com/drive/folders/1DzoW2H86R6GtPdBwVW_v7R2vOQdsWazm?usp=drive_link","uploads":{}};
+
+// ============ STATE ============
+let appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let currentUser = null, isAdmin = false;
+let editingTaskId = null, editingMkId = null, editingKeuId = null, editingMemberId = null;
+let uploadTaskId = null;
+let selectedMkColor = 'teal', selectedMmColor = 'teal';
+let filterText='', filterMatkul='', filterStatus='';
+let keuFilterText='', keuFilterType='';
+let currentView = 'table', keuModalJenis = 'pemasukan';
+
+const colorMap={teal:'rgba(0,212,170,0.15)',blue:'rgba(77,171,247,0.15)',gold:'rgba(240,192,64,0.15)',purple:'rgba(204,93,232,0.15)',green:'rgba(81,207,102,0.15)',orange:'rgba(255,140,66,0.15)',coral:'rgba(255,107,107,0.12)'};
+const colorText={teal:'var(--teal)',blue:'var(--blue)',gold:'var(--gold)',purple:'var(--purple)',green:'var(--green)',orange:'var(--orange)',coral:'var(--red)'};
+const colorBg={teal:'#00d4aa',blue:'#4dabf7',gold:'#f0c040',purple:'#cc5de8',green:'#51cf66',orange:'#ff8c42'};
+
+// ============ STORAGE ============
+const STORAGE_KEY = 'pusat_tugas_r2_v4';
+
+function saveData(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  }catch(e){console.warn('Save failed',e);}
+}
+
+function loadData(){
+  try{
+    const s = localStorage.getItem(STORAGE_KEY);
+    if(s){
+      const d = JSON.parse(s);
+      // Deep merge to avoid missing keys
+      appData = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), d);
+      if(!appData.keuangan) appData.keuangan = DEFAULT_DATA.keuangan;
+      if(!appData.keuangan.iuran) appData.keuangan.iuran = {};
+      if(!appData.keuangan.nominalIuran) appData.keuangan.nominalIuran = 50000;
+      if(!appData.uploads) appData.uploads = {};
+      // Always keep admin credentials from DEFAULT (not editable via UI)
+      appData.admins = DEFAULT_DATA.admins;
+    }
+  }catch(e){console.warn('Load failed',e);}
+}
+
+// ============ UTILS ============
+function getDeadlineStatus(deadline){
+  const now=new Date(),dl=new Date(deadline),diff=(dl-now)/(1000*3600*24);
+  if(diff<0) return {cls:'urgent',label:'Terlambat',badge:'badge-red'};
+  if(diff<3) return {cls:'urgent',label:Math.ceil(diff)+' hari lagi',badge:'badge-red'};
+  if(diff<7) return {cls:'soon',label:Math.ceil(diff)+' hari lagi',badge:'badge-gold'};
+  return {cls:'ok',label:Math.ceil(diff)+' hari lagi',badge:'badge-green'};
+}
+function formatDate(d){if(!d)return '-';return new Date(d).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function formatDateShort(d){if(!d)return '-';return new Date(d).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});}
+function getMatkulById(id){return appData.matkul.find(m=>m.id===id)||{name:id,kode:'?',color:'teal',dosen:'-'};}
+function formatRp(n){return 'Rp '+Number(n).toLocaleString('id-ID');}
+function genId(){return 'ID'+Date.now()+'_'+Math.random().toString(36).substr(2,5);}
+function showToast(msg,icon='✅'){
+  document.getElementById('toast-msg').textContent=msg;
+  document.getElementById('toast-icon').textContent=icon;
+  const t=document.getElementById('toast');
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);
+}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+function openModal(id){document.getElementById(id).classList.add('active');}
+
+// ============ LOGIN ============
+function switchLoginTab(tab, el){
+  document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('member-login-section').style.display = tab==='member'?'block':'none';
+  document.getElementById('admin-login-section').style.display = tab==='admin'?'block':'none';
+}
+
+function buildMemberLoginGrid(){
+  const grid = document.getElementById('member-login-grid');
+  grid.innerHTML = appData.members.map(m=>`
+    <button class="member-btn" onclick="selectMemberLogin(${m.id},this)">
+      <div class="member-btn-name">${m.name}</div>
+      <div class="member-btn-nim">${m.nim||'-'}</div>
+    </button>
+  `).join('');
+}
+
+let selectedMemberId = null;
+function selectMemberLogin(id, el){
+  selectedMemberId = id;
+  document.querySelectorAll('.member-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function loginAsMember(){
+  if(!selectedMemberId){showToast('Pilih nama Anda terlebih dahulu!','⚠️');return;}
+  const m = appData.members.find(x=>x.id===selectedMemberId);
+  if(!m){showToast('Anggota tidak ditemukan!','❌');return;}
+  currentUser = m; isAdmin = false;
+  finishLogin();
+  showToast('Selamat datang, '+m.name+'! 👋','👋');
+}
+
+function loginAsAdmin(){
+  const u = document.getElementById('al-username').value.trim();
+  const p = document.getElementById('al-password').value;
+  const admin = appData.admins.find(a=>a.username===u&&a.password===p);
+  if(!admin){
+    document.getElementById('admin-login-error').style.display='block';
+    return;
+  }
+  document.getElementById('admin-login-error').style.display='none';
+  currentUser = admin; isAdmin = true;
+  finishLogin();
+  showToast('Selamat datang, '+admin.name+'! 🛡️','🛡️');
+}
+
+function finishLogin(){
+  document.getElementById('login-page').classList.add('hidden');
+  document.getElementById('app').classList.add('active');
+  updateAuthUI();
+  renderAll();
+  showPage('dashboard');
+}
+
+function doLogout(){
+  currentUser = null; isAdmin = false;
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('login-page').classList.remove('hidden');
+  selectedMemberId = null;
+  document.getElementById('al-username').value='';
+  document.getElementById('al-password').value='';
+  document.querySelectorAll('.member-btn').forEach(b=>b.classList.remove('selected'));
+  showToast('Berhasil logout','👋');
+}
+
+function updateAuthUI(){
+  if(!currentUser) return;
+  // Sidebar user info
+  document.getElementById('sb-avatar').textContent = currentUser.avatar||'?';
+  document.getElementById('sb-avatar').style.background = colorMap[currentUser.color]||colorMap.teal;
+  document.getElementById('sb-avatar').style.color = colorText[currentUser.color]||'var(--teal)';
+  document.getElementById('sb-name').textContent = currentUser.name;
+  document.getElementById('sb-nim').textContent = currentUser.nim ? 'NIM: '+currentUser.nim : '';
+  document.getElementById('sb-role').textContent = isAdmin ? '🛡️ Admin' : '👤 Anggota';
+
+  // Admin-only UI elements
+  const adminEls = ['nav-admin-section','nav-settings','nav-manage','add-task-btn','tugas-add-btn','add-ann-btn','btn-add-matkul','btn-add-anggota','btn-save-drive'];
+  adminEls.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=isAdmin?'flex':'none';});
+  
+  // Keuangan action buttons
+  const keuBtns = document.getElementById('keu-action-btns');
+  if(keuBtns) keuBtns.style.display = isAdmin?'flex':'none';
+
+  // Iuran nominal section
+  const iuranNom = document.getElementById('iuran-nominal-section');
+  if(iuranNom) iuranNom.style.display = isAdmin?'flex':'none';
+  document.getElementById('iuran-toggle-hint').textContent = isAdmin?'Klik nama anggota untuk toggle status lunas/belum':'';
+
+  // Action col in table
+  const ac = document.getElementById('action-col');
+  if(ac) ac.style.display = isAdmin?'table-cell':'none';
+
+  // Role badge topbar
+  const rb = document.getElementById('role-badge-top');
+  if(isAdmin){rb.innerHTML='<span class="badge badge-red">🛡️ Admin</span>';rb.style.display='inline-flex';}
+  else rb.style.display='none';
+}
+
+// ============ PAGES ============
+function showPage(name){
+  document.querySelectorAll('.section-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const page = document.getElementById('page-'+name);
+  if(!page) return;
+  page.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+name+"'")) n.classList.add('active');
+  });
+  const titles={dashboard:'Dashboard Overview',tugas:'Semua Tugas',deadline:'Kalender Deadline',matkul:'Mata Kuliah',drive:'Google Drive',anggota:'Anggota Kelas',pengumuman:'Pengumuman',keuangan:'Laporan Keuangan',settings:'Pengaturan',manage:'Admin Panel'};
+  const full=titles[name]||name;
+  const sp=full.split(' ');
+  document.getElementById('page-title').innerHTML=sp[0]+' <span>'+sp.slice(1).join(' ')+'</span>';
+  if(name==='tugas') renderTugasPage();
+  if(name==='deadline') renderDeadlinePage();
+  if(name==='matkul') renderMatkulPage();
+  if(name==='anggota') renderAnggotaPage();
+  if(name==='pengumuman') renderPengumuman();
+  if(name==='drive') renderDrivePage();
+  if(name==='keuangan') renderKeuangan();
+  if(name==='settings') renderSettings();
+  if(name==='manage') renderManage();
+}
+
+// ============ DASHBOARD ============
+function renderDashboard(){
+  const urgent = appData.tasks.filter(t=>getDeadlineStatus(t.deadline).cls==='urgent').length;
+  document.getElementById('dash-total').textContent = appData.tasks.length;
+  document.getElementById('dash-urgent').textContent = urgent;
+  document.getElementById('dash-members').textContent = appData.members.length;
+  document.getElementById('dash-matkul').textContent = appData.matkul.length;
+  document.getElementById('total-badge').textContent = appData.tasks.length;
+  document.getElementById('urgent-badge').textContent = urgent;
+  document.getElementById('ann-badge').textContent = appData.announcements.length;
+
+  // Recent tasks
+  const sorted = [...appData.tasks].sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).slice(0,5);
+  const tbody = document.getElementById('dash-tbody');
+  if(!sorted.length){tbody.innerHTML='<tr><td colspan="4" style="text-align:center;padding:30px;color:var(--text3)">Belum ada tugas</td></tr>';return;}
+  tbody.innerHTML = sorted.map(t=>{
+    const mk=getMatkulById(t.matkulId),st=getDeadlineStatus(t.deadline);
+    return `<tr><td><div class="task-name">${t.name}</div><div class="task-desc">${t.type||''}</div></td>
+    <td><span class="badge badge-${mk.color}">${mk.kode}</span></td>
+    <td><span class="deadline ${st.cls}">${formatDateShort(t.deadline)}</span></td>
+    <td><span class="badge ${st.badge}">${st.label}</span></td></tr>`;
+  }).join('');
+
+  // Deadline list
+  const dl = document.getElementById('dash-deadline-list');
+  const upcoming = [...appData.tasks].sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).slice(0,6);
+  if(!upcoming.length){dl.innerHTML='<div class="empty-state"><div class="empty-icon">🎉</div><div class="empty-text">Tidak ada deadline</div></div>';return;}
+  dl.innerHTML = upcoming.map(t=>{
+    const d=new Date(t.deadline),st=getDeadlineStatus(t.deadline),mk=getMatkulById(t.matkulId);
+    return `<div class="deadline-item">
+      <div style="min-width:40px;text-align:center">
+        <div class="deadline-day" style="color:var(--${st.cls==='urgent'?'red':st.cls==='soon'?'gold':'teal'})">${d.getDate()}</div>
+        <div class="deadline-month">${d.toLocaleString('id-ID',{month:'short'})}</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="deadline-task">${t.name}</div>
+        <div class="deadline-course">${mk.name}</div>
+      </div>
+      <span class="badge ${st.badge}" style="font-size:10px">${st.label}</span>
+    </div>`;
+  }).join('');
+
+  // Announcements
+  const al = document.getElementById('dash-ann-list');
+  if(!appData.announcements.length){al.innerHTML='<div class="empty-state" style="padding:20px"><div class="empty-text">Belum ada pengumuman</div></div>';return;}
+  al.innerHTML = appData.announcements.slice(0,3).map(a=>`
+    <div style="padding:10px 16px;border-bottom:1px solid var(--border)">
+      <div style="font-size:12px;font-weight:700;color:${a.priority==='urgent'?'var(--red)':a.priority==='penting'?'var(--gold)':'var(--text)'}">${a.title}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:2px">${formatDateShort(a.date)}</div>
+    </div>
+  `).join('');
+}
+
+// ============ TUGAS PAGE ============
+let filteredTasks = [];
+function renderTugasPage(){
+  // Populate filter matkul
+  const fm = document.getElementById('filter-matkul');
+  fm.innerHTML='<option value="">Semua Matkul</option>'+appData.matkul.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+  // populate task modal matkul
+  const tm = document.getElementById('task-matkul');
+  if(tm) tm.innerHTML = appData.matkul.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+  applyFilters();
+}
+function applyFilters(){
+  filteredTasks = appData.tasks.filter(t=>{
+    const mk=getMatkulById(t.matkulId);
+    const text = (t.name+t.dosen+mk.name+mk.kode).toLowerCase();
+    const matchText = !filterText || text.includes(filterText.toLowerCase());
+    const matchMatkul = !filterMatkul || t.matkulId===filterMatkul;
+    const matchStatus = !filterStatus || getDeadlineStatus(t.deadline).cls===filterStatus;
+    return matchText&&matchMatkul&&matchStatus;
+  }).sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+  renderTugasTable();
+}
+function filterTugas(v){filterText=v;applyFilters();}
+function filterByMatkul(v){filterMatkul=v;applyFilters();}
+function filterByStatus(v){filterStatus=v;applyFilters();}
+function setView(v){
+  currentView=v;
+  document.getElementById('tugas-table-view').style.display=v==='table'?'block':'none';
+  document.getElementById('tugas-card-view').style.display=v==='card'?'block':'none';
+  document.getElementById('view-table-btn').classList.toggle('active',v==='table');
+  document.getElementById('view-card-btn').classList.toggle('active',v==='card');
+  renderTugasTable();
+}
+function renderTugasTable(){
+  if(currentView==='table'){
+    const tbody=document.getElementById('tugas-tbody');
+    if(!filteredTasks.length){tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--text3)">Belum ada tugas</td></tr>';return;}
+    tbody.innerHTML=filteredTasks.map(t=>{
+      const mk=getMatkulById(t.matkulId),st=getDeadlineStatus(t.deadline);
+      const uploads = (appData.uploads[t.id]||[]);
+      const uploadCount = uploads.length;
+      const myUpload = currentUser&&!isAdmin ? uploads.find(u=>u.memberId===currentUser.id) : null;
+      return `<tr>
+        <td><div class="task-name">${t.name}</div><div class="task-desc">${t.type||''} ${t.desc?'· '+t.desc.substring(0,40)+'..':''}</div></td>
+        <td><span class="badge badge-${mk.color}">${mk.kode}</span><div style="font-size:11px;color:var(--text3);margin-top:3px">${mk.name}</div></td>
+        <td style="font-size:12px;color:var(--text2)">${t.dosen||'-'}</td>
+        <td><span class="deadline ${st.cls}">${formatDate(t.deadline)}</span></td>
+        <td>
+          ${t.fileLink?`<a href="${t.fileLink}" target="_blank" class="icon-btn icon-btn-blue" title="Buka file">📄</a>`:''}
+          ${uploadCount?`<span class="badge badge-green" style="font-size:10px">📤 ${uploadCount}</span>`:''}
+          ${!isAdmin&&currentUser?`<button class="upload-btn" onclick="openUploadModal('${t.id}','${t.name.replace(/'/g,"\\'")}')">
+            ${myUpload?'✅ Uploaded':'📤 Upload'}
+          </button>`:''}
+        </td>
+        <td><span class="badge ${st.badge}">${st.label}</span></td>
+        <td id="action-col" style="display:${isAdmin?'table-cell':'none'}">
+          <div class="action-btns">
+            <button class="icon-btn icon-btn-gold" onclick="editTask('${t.id}')" title="Edit">✏️</button>
+            <button class="icon-btn icon-btn-red" onclick="deleteTask('${t.id}')" title="Hapus">🗑️</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+    // Sync action col header
+    document.getElementById('action-col').style.display=isAdmin?'table-cell':'none';
+  } else {
+    const grid=document.getElementById('tugas-cards');
+    if(!filteredTasks.length){grid.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">Belum ada tugas</div></div>';return;}
+    grid.innerHTML=filteredTasks.map(t=>{
+      const mk=getMatkulById(t.matkulId),st=getDeadlineStatus(t.deadline);
+      return `<div class="task-card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span class="badge badge-${mk.color}">${mk.kode}</span>
+          <span class="badge ${st.badge}">${st.label}</span>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px">${t.name}</div>
+        <div style="font-size:11px;color:var(--text3)">${t.dosen||'-'}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:4px">⏰ ${formatDate(t.deadline)}</div>
+        ${isAdmin?`<div style="margin-top:10px;display:flex;gap:6px">
+          <button class="icon-btn icon-btn-gold" onclick="editTask('${t.id}')">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteTask('${t.id}')">🗑️</button>
+        </div>`:''}
+      </div>`;
+    }).join('');
+  }
+}
+
+// ============ ADD/EDIT TASK ============
+function openAddModal(){
+  if(!isAdmin){showToast('Hanya admin yang bisa menambah tugas!','⚠️');return;}
+  editingTaskId = null;
+  document.getElementById('modal-task-title').innerHTML='➕ Tambah <span>Tugas Baru</span>';
+  ['task-name','task-dosen','task-file-link','task-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('task-deadline').value='';
+  const tm=document.getElementById('task-matkul');
+  tm.innerHTML=appData.matkul.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+  openModal('add-modal');
+}
+function editTask(id){
+  if(!isAdmin) return;
+  const t = appData.tasks.find(x=>x.id===id);
+  if(!t) return;
+  editingTaskId = id;
+  document.getElementById('modal-task-title').innerHTML='✏️ Edit <span>Tugas</span>';
+  const tm=document.getElementById('task-matkul');
+  tm.innerHTML=appData.matkul.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+  document.getElementById('task-name').value=t.name;
+  document.getElementById('task-matkul').value=t.matkulId;
+  document.getElementById('task-dosen').value=t.dosen||'';
+  document.getElementById('task-deadline').value=t.deadline?t.deadline.substring(0,16):'';
+  document.getElementById('task-type').value=t.type||'Makalah';
+  document.getElementById('task-file-link').value=t.fileLink||'';
+  document.getElementById('task-desc').value=t.desc||'';
+  openModal('add-modal');
+}
+function saveTask(){
+  const name=document.getElementById('task-name').value.trim();
+  const matkulId=document.getElementById('task-matkul').value;
+  const deadline=document.getElementById('task-deadline').value;
+  if(!name||!matkulId||!deadline){showToast('Lengkapi field yang wajib!','⚠️');return;}
+  const task={
+    id: editingTaskId||genId(),
+    name,matkulId,
+    dosen:document.getElementById('task-dosen').value.trim(),
+    deadline:new Date(deadline).toISOString(),
+    type:document.getElementById('task-type').value,
+    fileLink:document.getElementById('task-file-link').value.trim(),
+    desc:document.getElementById('task-desc').value.trim(),
+    createdBy:currentUser.name,
+    createdAt:editingTaskId?(appData.tasks.find(t=>t.id===editingTaskId)||{}).createdAt||new Date().toISOString():new Date().toISOString()
+  };
+  if(editingTaskId){
+    const idx=appData.tasks.findIndex(t=>t.id===editingTaskId);
+    if(idx!==-1) appData.tasks[idx]=task;
+    showToast('Tugas berhasil diupdate! ✅','✅');
+  } else {
+    appData.tasks.unshift(task);
+    showToast('Tugas berhasil ditambahkan! ✅','✅');
+  }
+  saveData(); closeModal('add-modal'); renderAll();
+}
+function deleteTask(id){
+  if(!isAdmin) return;
+  if(!confirm('Hapus tugas ini?')) return;
+  appData.tasks = appData.tasks.filter(t=>t.id!==id);
+  delete appData.uploads[id];
+  saveData(); renderAll(); showToast('Tugas dihapus','🗑️');
+}
+
+// ============ UPLOAD (ANGGOTA) ============
+function openUploadModal(taskId, taskName){
+  uploadTaskId = taskId;
+  document.getElementById('upload-task-name').value = taskName;
+  const existing = (appData.uploads[taskId]||[]).find(u=>u.memberId===currentUser.id);
+  document.getElementById('upload-link').value = existing?existing.link:'';
+  document.getElementById('upload-note').value = existing?existing.note:'';
+  openModal('upload-modal');
+}
+function saveUpload(){
+  const link=document.getElementById('upload-link').value.trim();
+  if(!link){showToast('Masukkan link file!','⚠️');return;}
+  if(!appData.uploads[uploadTaskId]) appData.uploads[uploadTaskId]=[];
+  const existing = appData.uploads[uploadTaskId].findIndex(u=>u.memberId===currentUser.id);
+  const entry={memberId:currentUser.id,memberName:currentUser.name,nim:currentUser.nim||'',link,note:document.getElementById('upload-note').value.trim(),date:new Date().toISOString()};
+  if(existing!==-1) appData.uploads[uploadTaskId][existing]=entry;
+  else appData.uploads[uploadTaskId].push(entry);
+  saveData(); closeModal('upload-modal'); renderTugasPage(); showToast('Tugas berhasil diupload! 📤','📤');
+}
+
+// ============ DEADLINE PAGE ============
+function renderDeadlinePage(){
+  const sorted=[...appData.tasks].sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
+  const dl=document.getElementById('deadline-list-full');
+  if(!sorted.length){dl.innerHTML='<div class="empty-state"><div class="empty-icon">🎉</div><div class="empty-text">Tidak ada deadline</div></div>';return;}
+  dl.innerHTML=sorted.map(t=>{
+    const d=new Date(t.deadline),st=getDeadlineStatus(t.deadline),mk=getMatkulById(t.matkulId);
+    return `<div class="deadline-item">
+      <div style="min-width:46px;text-align:center">
+        <div class="deadline-day" style="color:${st.cls==='urgent'?'var(--red)':st.cls==='soon'?'var(--gold)':'var(--teal)'}">${d.getDate()}</div>
+        <div class="deadline-month">${d.toLocaleString('id-ID',{month:'short'})}</div>
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="deadline-task">${t.name}</div>
+        <div class="deadline-course">${mk.name} · ${t.dosen||''}</div>
+      </div>
+      <span class="badge ${st.badge}">${st.label}</span>
+      ${isAdmin?`<div class="action-btns"><button class="icon-btn icon-btn-gold" onclick="editTask('${t.id}')">✏️</button><button class="icon-btn icon-btn-red" onclick="deleteTask('${t.id}')">🗑️</button></div>`:''}
+    </div>`;
+  }).join('');
+
+  // Summary
+  const urg=sorted.filter(t=>getDeadlineStatus(t.deadline).cls==='urgent').length;
+  const soon=sorted.filter(t=>getDeadlineStatus(t.deadline).cls==='soon').length;
+  const ok=sorted.filter(t=>getDeadlineStatus(t.deadline).cls==='ok').length;
+  document.getElementById('deadline-summary').innerHTML=`
+    <div style="margin-bottom:12px"><span class="badge badge-red">🔴 Mendesak: ${urg}</span></div>
+    <div style="margin-bottom:12px"><span class="badge badge-gold">🟡 Segera: ${soon}</span></div>
+    <div style="margin-bottom:12px"><span class="badge badge-green">🟢 Masih jauh: ${ok}</span></div>
+    <div style="margin-top:14px;font-size:11px;color:var(--text3);font-family:var(--mono)">Total: ${sorted.length} tugas</div>
+  `;
+}
+
+// ============ MATKUL PAGE ============
+function renderMatkulPage(){
+  if(isAdmin) document.getElementById('btn-add-matkul').style.display='flex';
+  const grid=document.getElementById('matkul-grid');
+  if(!appData.matkul.length){grid.innerHTML='<div class="empty-state"><div class="empty-icon">📚</div><div class="empty-text">Belum ada mata kuliah</div></div>';return;}
+  grid.innerHTML=appData.matkul.map(mk=>{
+    const tasks=appData.tasks.filter(t=>t.matkulId===mk.id);
+    const urgent=tasks.filter(t=>getDeadlineStatus(t.deadline).cls==='urgent').length;
+    return `<div class="matkul-card">
+      <div class="matkul-card-header">
+        <div class="matkul-icon-big" style="background:${colorMap[mk.color]};color:${colorText[mk.color]}">${mk.kode}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:700;color:var(--text)">${mk.name}</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px;font-family:var(--mono)">${mk.id}</div>
+        </div>
+        ${isAdmin?`<div style="display:flex;gap:4px">
+          <button class="icon-btn icon-btn-gold" onclick="openMatkulEdit('${mk.id}')" title="Edit">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteMatkul('${mk.id}')" title="Hapus">🗑️</button>
+        </div>`:''}
+      </div>
+      <div class="matkul-card-body">
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
+          <span style="font-size:14px">👨‍🏫</span>
+          <span style="font-size:12px;color:var(--text2)">${mk.dosen||'-'}</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span class="badge badge-teal">${tasks.length} Tugas</span>
+          ${urgent?`<span class="badge badge-red">⚠️ ${urgent} Mendesak</span>`:''}
+        </div>
+        ${tasks.length?`<div style="margin-top:10px">${tasks.slice(0,2).map(t=>`<div style="font-size:11px;color:var(--text3);padding:4px 0;border-top:1px solid var(--border)">• ${t.name}</div>`).join('')}</div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// MATKUL MODAL
+function openMatkulModal(){
+  editingMkId=null;
+  document.getElementById('matkul-modal-title').innerHTML='📚 Tambah <span>Mata Kuliah</span>';
+  ['mk-code-input','mk-name-input','mk-dosen-input'].forEach(id=>document.getElementById(id).value='');
+  selectMkColor('teal');
+  openModal('matkul-modal');
+}
+function openMatkulEdit(id){
+  const mk=appData.matkul.find(m=>m.id===id);
+  if(!mk) return;
+  editingMkId=id;
+  document.getElementById('matkul-modal-title').innerHTML='✏️ Edit <span>Mata Kuliah</span>';
+  document.getElementById('mk-code-input').value=mk.kode;
+  document.getElementById('mk-name-input').value=mk.name;
+  document.getElementById('mk-dosen-input').value=mk.dosen||'';
+  selectMkColor(mk.color||'teal');
+  openModal('matkul-modal');
+}
+function selectMkColor(c){
+  selectedMkColor=c;
+  document.querySelectorAll('#mk-color-picker div').forEach(d=>{
+    d.style.border=d.dataset.color===c?`2px solid ${colorBg[c]}`:'2px solid transparent';
+  });
+}
+function saveMatkul(){
+  const kode=document.getElementById('mk-code-input').value.trim().toUpperCase();
+  const name=document.getElementById('mk-name-input').value.trim();
+  const dosen=document.getElementById('mk-dosen-input').value.trim();
+  if(!kode||!name){showToast('Lengkapi kode dan nama!','⚠️');return;}
+  if(editingMkId){
+    const idx=appData.matkul.findIndex(m=>m.id===editingMkId);
+    if(idx!==-1) appData.matkul[idx]={...appData.matkul[idx],kode,name,dosen,color:selectedMkColor};
+    showToast('Mata kuliah diupdate!','✅');
+  } else {
+    appData.matkul.push({id:'MK'+Date.now(),kode,name,dosen,color:selectedMkColor});
+    showToast('Mata kuliah ditambahkan!','📚');
+  }
+  saveData(); closeModal('matkul-modal'); renderAll();
+}
+function deleteMatkul(id){
+  if(!isAdmin) return;
+  if(appData.tasks.some(t=>t.matkulId===id)){showToast('Hapus tugas terkait terlebih dahulu!','⚠️');return;}
+  if(!confirm('Hapus mata kuliah ini?')) return;
+  appData.matkul=appData.matkul.filter(m=>m.id!==id);
+  saveData(); renderAll(); showToast('Mata kuliah dihapus','🗑️');
+}
+
+// ============ ANGGOTA PAGE ============
+function renderAnggotaPage(){
+  if(isAdmin) document.getElementById('btn-add-anggota').style.display='flex';
+  document.getElementById('anggota-count-badge').textContent=appData.members.length+' Anggota';
+  const grid=document.getElementById('anggota-grid');
+  grid.innerHTML=appData.members.map(m=>{
+    const uploads=Object.values(appData.uploads).flat().filter(u=>u.memberId===m.id).length;
+    return `<div class="member-card">
+      <div class="member-avatar-big" style="background:${colorMap[m.color]||colorMap.teal};color:${colorText[m.color]||'var(--teal)'}">
+        ${m.avatar||m.name.substring(0,2).toUpperCase()}
+      </div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;color:var(--text)">${m.name}</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono);margin-top:2px">${m.nim||'-'}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">📤 ${uploads} upload</div>
+      </div>
+      ${isAdmin?`<div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(${m.id})" title="Edit">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(${m.id})" title="Hapus">🗑️</button>
+      </div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function openAddMemberModal(){
+  editingMemberId=null;
+  document.getElementById('member-modal-title').innerHTML='👤 Tambah <span>Anggota</span>';
+  document.getElementById('mm-name').value='';
+  document.getElementById('mm-nim').value='';
+  selectMmColor('teal');
+  openModal('member-modal');
+}
+function editMember(id){
+  const m=appData.members.find(x=>x.id===id);
+  if(!m) return;
+  editingMemberId=id;
+  document.getElementById('member-modal-title').innerHTML='✏️ Edit <span>Anggota</span>';
+  document.getElementById('mm-name').value=m.name;
+  document.getElementById('mm-nim').value=m.nim||'';
+  selectMmColor(m.color||'teal');
+  openModal('member-modal');
+}
+function selectMmColor(c){
+  selectedMmColor=c;
+  document.querySelectorAll('#mm-color-picker div').forEach(d=>{
+    d.style.border=d.dataset.color===c?`2px solid ${colorBg[c]}`:'2px solid transparent';
+  });
+}
+function saveMember(){
+  const name=document.getElementById('mm-name').value.trim();
+  const nim=document.getElementById('mm-nim').value.trim();
+  if(!name||!nim){showToast('Lengkapi nama dan NIM!','⚠️');return;}
+  const avatar=name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  if(editingMemberId){
+    const idx=appData.members.findIndex(m=>m.id===editingMemberId);
+    if(idx!==-1) appData.members[idx]={...appData.members[idx],name,nim,avatar,color:selectedMmColor};
+    showToast('Data anggota diupdate!','✅');
+  } else {
+    const newId=Math.max(0,...appData.members.map(m=>m.id))+1;
+    appData.members.push({id:newId,name,nim,avatar,color:selectedMmColor});
+    showToast('Anggota ditambahkan!','👤');
+  }
+  saveData(); closeModal('member-modal'); renderAll();
+}
+function deleteMember(id){
+  if(!isAdmin) return;
+  if(!confirm('Hapus anggota ini?')) return;
+  appData.members=appData.members.filter(m=>m.id!==id);
+  saveData(); renderAll(); showToast('Anggota dihapus','🗑️');
+}
+
+// ============ DRIVE PAGE ============
+function renderDrivePage(){
+  document.getElementById('drive-folder-input').value=appData.driveLink||'';
+  if(appData.driveLink) document.getElementById('drive-current-link').textContent='Link tersimpan: '+appData.driveLink;
+  if(isAdmin) document.getElementById('btn-save-drive').style.display='flex';
+  const files=appData.tasks.filter(t=>t.fileLink);
+  const fc=document.getElementById('drive-files-container');
+  if(!files.length){fc.innerHTML='<div class="empty-state"><div class="empty-icon">📂</div><div class="empty-text">Belum ada file PDF yang ditautkan ke tugas</div></div>';return;}
+  fc.innerHTML=files.map(t=>{
+    const mk=getMatkulById(t.matkulId);
+    return `<div class="drive-item" onclick="window.open('${t.fileLink}','_blank')">
+      <span style="font-size:20px">📄</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;font-weight:500;color:var(--text)">${t.name}</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono);margin-top:1px">${mk.name} · ${formatDateShort(t.deadline)}</div>
+      </div>
+      <button class="icon-btn icon-btn-blue">⬇️</button>
+    </div>`;
+  }).join('');
+}
+function saveDriveLink(){
+  if(!isAdmin){showToast('Hanya admin!','⚠️');return;}
+  appData.driveLink=document.getElementById('drive-folder-input').value.trim();
+  saveData(); showToast('Link Drive disimpan!','📁'); renderDrivePage();
+}
+function saveDriveLinkFromSettings(){
+  appData.driveLink=document.getElementById('drive-settings-input').value.trim();
+  saveData(); showToast('Link Drive disimpan!','📁');
+}
+function openDriveLink(){
+  if(appData.driveLink) window.open(appData.driveLink,'_blank');
+  else showToast('Belum ada link Drive tersimpan','⚠️');
+}
+
+// ============ PENGUMUMAN ============
+function renderPengumuman(){
+  if(isAdmin) document.getElementById('add-ann-btn').style.display='flex';
+  const list=document.getElementById('pengumuman-list');
+  if(!appData.announcements.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">📢</div><div class="empty-text">Belum ada pengumuman</div></div>';return;}
+  list.innerHTML=[...appData.announcements].reverse().map(a=>`
+    <div class="ann-card ${a.priority}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div style="font-size:14px;font-weight:700">${a.title}</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <span class="badge ${a.priority==='urgent'?'badge-red':a.priority==='penting'?'badge-gold':'badge-teal'}">${a.priority}</span>
+          ${isAdmin?`<button class="icon-btn icon-btn-red" onclick="deleteAnn('${a.id}')">🗑️</button>`:''}
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--text2);line-height:1.6">${a.body}</div>
+      <div style="font-size:11px;color:var(--text3);margin-top:8px;font-family:var(--mono)">${a.author} · ${formatDateShort(a.date)}</div>
+    </div>
+  `).join('');
+}
+function openAnnModal(){openModal('ann-modal');document.getElementById('ann-title').value='';document.getElementById('ann-body').value='';}
+function saveAnnouncement(){
+  const title=document.getElementById('ann-title').value.trim();
+  const body=document.getElementById('ann-body').value.trim();
+  if(!title||!body){showToast('Lengkapi judul dan isi!','⚠️');return;}
+  appData.announcements.push({id:genId(),title,body,priority:document.getElementById('ann-priority').value,date:new Date().toISOString().split('T')[0],author:currentUser.name});
+  saveData(); closeModal('ann-modal'); renderAll(); showToast('Pengumuman diposting!','📢');
+}
+function deleteAnn(id){
+  if(!isAdmin) return;
+  if(!confirm('Hapus pengumuman ini?')) return;
+  appData.announcements=appData.announcements.filter(a=>a.id!==id);
+  saveData(); renderAll(); showToast('Pengumuman dihapus','🗑️');
+}
+
+// ============ KEUANGAN ============
+function renderKeuangan(){
+  if(isAdmin) document.getElementById('keu-action-btns').style.display='flex';
+  const trans=appData.keuangan.transaksi;
+  const totalIn=trans.filter(t=>t.jenis==='pemasukan').reduce((s,t)=>s+t.jumlah,0);
+  const totalOut=trans.filter(t=>t.jenis==='pengeluaran').reduce((s,t)=>s+t.jumlah,0);
+  document.getElementById('keu-total-in').textContent=formatRp(totalIn);
+  document.getElementById('keu-total-out').textContent=formatRp(totalOut);
+  document.getElementById('keu-saldo').textContent=formatRp(totalIn-totalOut);
+  document.getElementById('keu-in-count').textContent=trans.filter(t=>t.jenis==='pemasukan').length+' transaksi';
+  document.getElementById('keu-out-count').textContent=trans.filter(t=>t.jenis==='pengeluaran').length+' transaksi';
+  renderKeuList();
+  renderIuranGrid();
+  renderRekap();
+  document.getElementById('nominal-iuran-display').textContent=formatRp(appData.keuangan.nominalIuran);
+  document.getElementById('iuran-nominal-input').value=appData.keuangan.nominalIuran;
+  if(isAdmin) document.getElementById('iuran-nominal-section').style.display='flex';
+}
+function renderKeuList(){
+  const list=document.getElementById('keu-list');
+  let trans=[...appData.keuangan.transaksi];
+  if(keuFilterText) trans=trans.filter(t=>(t.desc+t.kategori).toLowerCase().includes(keuFilterText.toLowerCase()));
+  if(keuFilterType) trans=trans.filter(t=>t.jenis===keuFilterType);
+  trans.sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal));
+  if(!trans.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">💸</div><div class="empty-text">Belum ada transaksi</div></div>';return;}
+  list.innerHTML=trans.map(t=>`
+    <div class="keu-tr">
+      <div class="keu-cell desc">${t.desc}</div>
+      <div class="keu-cell"><span class="badge badge-${t.jenis==='pemasukan'?'green':'red'}">${t.kategori}</span></div>
+      <div class="keu-cell ${t.jenis==='pemasukan'?'amount-in':'amount-out'}">${t.jenis==='pemasukan'?'+':'-'} ${formatRp(t.jumlah)}</div>
+      <div class="keu-cell date">${formatDateShort(t.tanggal)}</div>
+      <div class="keu-cell">
+        ${isAdmin?`<div class="action-btns">
+          <button class="icon-btn icon-btn-gold" onclick="editKeu('${t.id}')">✏️</button>
+          <button class="icon-btn icon-btn-red" onclick="deleteKeu('${t.id}')">🗑️</button>
+        </div>`:''}
+      </div>
+    </div>
+  `).join('');
+}
+function renderIuranGrid(){
+  const grid=document.getElementById('iuran-grid');
+  const iuran=appData.keuangan.iuran;
+  const nominal=appData.keuangan.nominalIuran;
+  const lunas=appData.members.filter(m=>iuran[m.id]).length;
+  document.getElementById('iuran-lunas-count').textContent=lunas+' Lunas';
+  document.getElementById('iuran-belum-count').textContent=(appData.members.length-lunas)+' Belum';
+  document.getElementById('iuran-terkumpul').textContent=formatRp(lunas*nominal);
+  document.getElementById('iuran-bar').style.width=(appData.members.length?lunas/appData.members.length*100:0)+'%';
+  grid.innerHTML=appData.members.map(m=>`
+    <div class="keu-member-row ${iuran[m.id]?'lunas':''}" onclick="${isAdmin?`toggleIuran(${m.id})`:''}">
+      <div>
+        <div style="font-size:12px;font-weight:600;color:var(--text)">${m.name}</div>
+        <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">${m.nim||'-'}</div>
+      </div>
+      <span class="badge ${iuran[m.id]?'badge-green':'badge-red'}" style="font-size:10px">${iuran[m.id]?'✓':'✗'}</span>
+    </div>
+  `).join('');
+  document.getElementById('iuran-toggle-hint').textContent=isAdmin?'Klik nama untuk toggle lunas/belum':'';
+}
+function toggleIuran(memberId){
+  if(!isAdmin) return;
+  if(appData.keuangan.iuran[memberId]) delete appData.keuangan.iuran[memberId];
+  else appData.keuangan.iuran[memberId]=true;
+  saveData(); renderIuranGrid();
+}
+function setNominalIuran(){
+  if(!isAdmin) return;
+  appData.keuangan.nominalIuran=parseInt(document.getElementById('iuran-nominal-input').value)||50000;
+  saveData(); showToast('Nominal iuran disimpan!','✅'); renderIuranGrid();
+  document.getElementById('nominal-iuran-display').textContent=formatRp(appData.keuangan.nominalIuran);
+}
+function renderRekap(){
+  const rc=document.getElementById('rekap-content');
+  const byMonth={};
+  appData.keuangan.transaksi.forEach(t=>{
+    const m=t.tanggal?t.tanggal.substring(0,7):'—';
+    if(!byMonth[m]) byMonth[m]={in:0,out:0};
+    if(t.jenis==='pemasukan') byMonth[m].in+=t.jumlah;
+    else byMonth[m].out+=t.jumlah;
+  });
+  const months=Object.keys(byMonth).sort().reverse();
+  if(!months.length){rc.innerHTML='<div class="empty-state"><div class="empty-icon">📊</div><div class="empty-text">Belum ada transaksi</div></div>';return;}
+  rc.innerHTML=months.map(m=>`
+    <div style="background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;font-family:var(--mono)">${m}</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div><span style="font-size:10px;color:var(--text3)">PEMASUKAN</span><div style="color:var(--green);font-weight:700;font-family:var(--mono)">+${formatRp(byMonth[m].in)}</div></div>
+        <div><span style="font-size:10px;color:var(--text3)">PENGELUARAN</span><div style="color:var(--red);font-weight:700;font-family:var(--mono)">-${formatRp(byMonth[m].out)}</div></div>
+        <div><span style="font-size:10px;color:var(--text3)">SALDO</span><div style="color:var(--teal);font-weight:700;font-family:var(--mono)">${formatRp(byMonth[m].in-byMonth[m].out)}</div></div>
+      </div>
+    </div>
+  `).join('');
+}
+function switchKeuTab(tab, el){
+  document.querySelectorAll('.keu-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['transaksi','iuran','rekap'].forEach(t=>{
+    document.getElementById('keu-tab-'+t).style.display=t===tab?'block':'none';
+  });
+}
+function filterKeu(v){keuFilterText=v;renderKeuList();}
+function filterKeuType(v){keuFilterType=v;renderKeuList();}
+function openKeuModal(jenis){
+  if(!isAdmin){showToast('Hanya admin!','⚠️');return;}
+  editingKeuId=null; keuModalJenis=jenis;
+  document.getElementById('keu-modal-title').innerHTML=jenis==='pemasukan'?'💚 Tambah <span>Pemasukan</span>':'❤️ Tambah <span>Pengeluaran</span>';
+  ['keu-desc-input','keu-note-input'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('keu-amount-input').value='';
+  document.getElementById('keu-date-input').value=new Date().toISOString().split('T')[0];
+  openModal('keu-modal');
+}
+function editKeu(id){
+  if(!isAdmin) return;
+  const t=appData.keuangan.transaksi.find(x=>x.id===id);
+  if(!t) return;
+  editingKeuId=id; keuModalJenis=t.jenis;
+  document.getElementById('keu-modal-title').innerHTML='✏️ Edit <span>Transaksi</span>';
+  document.getElementById('keu-desc-input').value=t.desc;
+  document.getElementById('keu-amount-input').value=t.jumlah;
+  document.getElementById('keu-date-input').value=t.tanggal;
+  document.getElementById('keu-cat-input').value=t.kategori;
+  document.getElementById('keu-note-input').value=t.catatan||'';
+  openModal('keu-modal');
+}
+function saveKeu(){
+  const desc=document.getElementById('keu-desc-input').value.trim();
+  const jumlah=parseInt(document.getElementById('keu-amount-input').value);
+  const tanggal=document.getElementById('keu-date-input').value;
+  if(!desc||!jumlah||!tanggal){showToast('Lengkapi semua field!','⚠️');return;}
+  const entry={id:editingKeuId||genId(),desc,jenis:keuModalJenis,jumlah,tanggal,kategori:document.getElementById('keu-cat-input').value,catatan:document.getElementById('keu-note-input').value.trim()};
+  if(editingKeuId){
+    const idx=appData.keuangan.transaksi.findIndex(t=>t.id===editingKeuId);
+    if(idx!==-1) appData.keuangan.transaksi[idx]=entry;
+    showToast('Transaksi diupdate!','✅');
+  } else {
+    appData.keuangan.transaksi.push(entry);
+    showToast('Transaksi ditambahkan!','💰');
+  }
+  saveData(); closeModal('keu-modal'); renderKeuangan();
+}
+function deleteKeu(id){
+  if(!isAdmin) return;
+  if(!confirm('Hapus transaksi ini?')) return;
+  appData.keuangan.transaksi=appData.keuangan.transaksi.filter(t=>t.id!==id);
+  saveData(); renderKeuangan(); showToast('Transaksi dihapus','🗑️');
+}
+
+// ============ SETTINGS ============
+function renderSettings(){
+  document.getElementById('drive-settings-input').value=appData.driveLink||'';
+  // Member list
+  const ml=document.getElementById('settings-member-list');
+  ml.innerHTML=appData.members.map(m=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);border:1px solid var(--border);border-radius:8px">
+      <div style="width:32px;height:32px;border-radius:8px;background:${colorMap[m.color]};color:${colorText[m.color]};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--mono);flex-shrink:0">${m.avatar}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">${m.name}</div>
+        <div style="font-size:11px;color:var(--teal);font-family:var(--mono)">${m.nim||'-'}</div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn icon-btn-gold" onclick="editMember(${m.id})">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteMember(${m.id})">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+  // Matkul list
+  const mkl=document.getElementById('settings-matkul-list');
+  mkl.innerHTML=appData.matkul.map(mk=>`
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;background:${colorMap[mk.color]};border:1px solid ${colorText[mk.color]}44;border-radius:8px;cursor:pointer" onclick="openMatkulEdit('${mk.id}')">
+      <span style="font-size:12px;font-weight:700;color:${colorText[mk.color]}">${mk.kode}</span>
+      <span style="font-size:11px;color:var(--text2)">${mk.name}</span>
+      <button class="icon-btn icon-btn-red" style="width:22px;height:22px;font-size:11px" onclick="event.stopPropagation();deleteMatkul('${mk.id}')">✕</button>
+    </div>
+  `).join('');
+}
+
+// ============ MANAGE (ADMIN PANEL) ============
+function renderManage(){
+  const list=document.getElementById('admin-task-list');
+  if(!appData.tasks.length){list.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">Belum ada tugas</div></div>';return;}
+  list.innerHTML=appData.tasks.map(t=>{
+    const mk=getMatkulById(t.matkulId),st=getDeadlineStatus(t.deadline);
+    const uploadCount=(appData.uploads[t.id]||[]).length;
+    return `<div style="background:var(--navy);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--text)">${t.name}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:2px">${mk.name} · ${t.dosen||''} ${uploadCount?`· 📤 ${uploadCount} upload`:''}</div>
+      </div>
+      <span class="badge ${st.badge}">${st.label}</span>
+      <div class="action-btns">
+        <button class="icon-btn icon-btn-gold" onclick="editTask('${t.id}')">✏️</button>
+        <button class="icon-btn icon-btn-red" onclick="deleteTask('${t.id}')">🗑️</button>
+        ${t.fileLink?`<button class="icon-btn icon-btn-blue" onclick="window.open('${t.fileLink}','_blank')">📄</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============ EXPORT / SHARE ============
+function exportAndDownload(){
+  if(!isAdmin){showToast('Hanya admin yang bisa download!','⚠️');return;}
+  // Embed current data into this HTML file
+  const currentHtml = document.documentElement.outerHTML;
+  // Replace default data with current saved data
+  const dataStr = JSON.stringify(appData);
+  const updatedHtml = currentHtml.replace(
+    /const DEFAULT_DATA = \{[\s\S]*?\};[\s\S]*?\/\/ ============ STATE/,
+    `const DEFAULT_DATA = ${dataStr};\n\n// ============ STATE`
+  );
+  const blob = new Blob([updatedHtml], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pusat_tugas_r2_'+new Date().toISOString().split('T')[0]+'.html';
+  a.click();
+  showToast('File berhasil didownload! Bagikan ke anggota kelas.','💾');
+}
+
+function copyShareLink(){
+  if(!isAdmin){showToast('Hanya admin!','⚠️');return;}
+  const msg = `📚 *PUSAT TUGAS R2 — STAINSAR KEPRI 2026*\n\nKlik file HTML yang sudah dibagikan untuk membuka aplikasi tugas kelas.\n\n✅ Login dengan nama dan NIM Anda\n🛡️ Admin: username admin1 / admin2\n\nData tersimpan otomatis di browser masing-masing.`;
+  navigator.clipboard.writeText(msg).then(()=>showToast('Pesan WhatsApp berhasil dicopy!','📋')).catch(()=>showToast('Gagal copy, salin manual','⚠️'));
+}
+
+// ============ CLOCK ============
+function updateClock(){
+  const now=new Date();
+  document.getElementById('clock-display').textContent=now.toLocaleString('id-ID',{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+}
+
+// ============ RENDER ALL ============
+function renderAll(){
+  renderDashboard();
+  // Re-render active page if not dashboard
+  const active=document.querySelector('.section-page.active');
+  if(active&&active.id&&active.id!=='page-dashboard'){
+    const name=active.id.replace('page-','');
+    showPage(name);
+  }
+}
+
+function toggleSidebar(){
+  const sb=document.getElementById('sidebar');
+  sb.style.transform=sb.style.transform==='translateX(-100%)'?'':'translateX(-100%)';
+}
+
+// ============ INIT ============
+function init(){
+  loadData();
+  updateClock(); setInterval(updateClock,60000);
+  buildMemberLoginGrid();
+
+  // Default sample tasks if none
+  if(!appData.tasks.length){
+    appData.tasks=[
+      {id:'T001',name:'Makalah Sumber Hukum Islam',matkulId:'MK01',dosen:'Dr. H. Mustafa, M.Ag',deadline:new Date(Date.now()+2*24*3600000).toISOString(),type:'Makalah',desc:'Buat makalah tentang sumber-sumber hukum Islam minimal 15 halaman.',fileLink:'',createdBy:'Admin',createdAt:new Date().toISOString()},
+      {id:'T002',name:'Resume Ulumul Quran Bab 1-3',matkulId:'MK02',dosen:'Prof. Zainudin, M.A',deadline:new Date(Date.now()+5*24*3600000).toISOString(),type:'Resume',desc:'Buat resume bab 1 sampai 3.',fileLink:'',createdBy:'Admin',createdAt:new Date().toISOString()},
+      {id:'T003',name:'Latihan Soal Fiqh Muamalah',matkulId:'MK03',dosen:'Dr. Nurul Hidayah, M.H',deadline:new Date(Date.now()+10*24*3600000).toISOString(),type:'Latihan Soal',desc:'Kerjakan latihan soal halaman 78-95.',fileLink:'',createdBy:'Admin',createdAt:new Date().toISOString()},
+    ];
+    saveData();
+  }
+}
+
+init();
+</script>
+
+
+</body></html>
